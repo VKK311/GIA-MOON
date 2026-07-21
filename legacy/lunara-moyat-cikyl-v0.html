@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моят цикъл · ЛУНАРА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neon-blue:#93c5fd; --neon-purple:#a78bfa; --white:#eef2ff;
+  --muted:#8b93b0; --faint:#5a6080; --line:rgba(255,255,255,.08);
+  --serif:'Playfair Display','Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --period:#f2789f;        /* менструация — топло розово */
+  --period-soft:rgba(242,120,159,.16);
+  --fertile:#6fd4c4;       /* фертилен прозорец — мента */
+  --fertile-soft:rgba(111,212,196,.14);
+}
+*{margin:0;box-sizing:border-box}
+html,body{background:#03040a;color:var(--white);font-family:var(--sans);font-weight:400;min-height:100%}
+body{
+  background:
+    radial-gradient(46% 40% at 8% 100%, rgba(76,29,149,.40), transparent 60%),
+    radial-gradient(46% 40% at 96% 100%, rgba(124,58,180,.30), transparent 60%),
+    radial-gradient(60% 45% at 50% 120%, rgba(30,58,138,.26), transparent 60%),
+    #03040a;
+  display:flex;justify-content:center;padding:26px 14px 50px;-webkit-font-smoothing:antialiased;
+}
+.app{width:100%;max-width:460px}
+
+.glass{
+  background:rgba(10,10,15,.5);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);
+  border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);font-weight:500;text-align:center;margin-bottom:22px}
+.eyebrow b{color:var(--neon-blue);font-weight:600}
+
+/* ---- calendar ---- */
+.cal{padding:18px 16px 16px;margin-bottom:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-title{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.02em}
+.nav{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--white);
+  width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}
+.nav:hover{background:rgba(255,255,255,.09)}
+.nav:disabled{opacity:.3;cursor:default}
+
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.dow span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:center;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cell{
+  position:relative;aspect-ratio:1;border-radius:11px;border:1px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;transition:background .18s, border-color .18s;background:rgba(255,255,255,.015);
+}
+.cell.empty{visibility:hidden}
+.cell:hover{background:rgba(255,255,255,.06)}
+.cell .num{font-size:13px;font-weight:500;z-index:2;line-height:1}
+.cell.today{border-color:var(--neon-blue);box-shadow:0 0 14px rgba(147,197,253,.3)}
+.cell.period{background:var(--period-soft);border-color:rgba(242,120,159,.5)}
+.cell.period .num{color:#ffd9e6}
+.cell.pred{border:1px dashed rgba(242,120,159,.55)}
+.cell.fertile{background:var(--fertile-soft)}
+.cell.ovu{border-color:var(--fertile);box-shadow:0 0 12px rgba(111,212,196,.35)}
+.cell .moon{position:absolute;top:4px;right:4px;width:9px;height:9px;opacity:.55;z-index:1}
+.cell .pdot{width:5px;height:5px;border-radius:50%;background:var(--period);z-index:2}
+.cell.sel{outline:2px solid var(--neon-purple);outline-offset:1px}
+
+/* ---- flow picker ---- */
+.flow{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:none}
+.flow.show{display:block}
+.flow .lbl{font-size:12px;color:var(--muted);margin-bottom:9px}
+.flow .lbl b{color:var(--white);font-weight:600}
+.flow-row{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:20px;padding:8px 14px;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--period-soft);border-color:rgba(242,120,159,.5);color:#ffd9e6}
+.fbtn.clear{margin-left:auto;color:var(--faint)}
+
+/* ---- status + stats ---- */
+.status{padding:18px;margin-bottom:14px;text-align:center}
+.status .big{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:6px}
+.status .sub{font-size:13.5px;color:var(--muted);line-height:1.55;max-width:340px;margin:0 auto}
+.status.anchor{border:1px solid rgba(147,197,253,.22)}
+.status.care{border:1px solid rgba(242,120,159,.28)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{padding:15px 10px;text-align:center}
+.stat .v{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--white);line-height:1}
+.stat .v small{font-size:13px;color:var(--muted);font-family:var(--sans)}
+.stat .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.stats.dim .v{color:var(--faint)}
+
+/* ---- legend + footer ---- */
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:4px 0 18px;font-size:11px;color:var(--muted)}
+.legend i{display:inline-flex;align-items:center;gap:6px;font-style:normal}
+.dotL{width:10px;height:10px;border-radius:50%;display:inline-block}
+.privacy{font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:7px;justify-content:center;margin-bottom:10px}
+.disclaimer{font-size:11px;color:var(--faint);line-height:1.6;text-align:center;padding:0 6px}
+
+:focus-visible{outline:2px solid var(--neon-blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="eyebrow">ЛУНАРА · <b>Моят цикъл</b></div>
+
+  <!-- CALENDAR -->
+  <div class="cal glass">
+    <div class="cal-head">
+      <button class="nav" id="prev" aria-label="Предишен месец">‹</button>
+      <div class="cal-title" id="calTitle">—</div>
+      <button class="nav" id="next" aria-label="Следващ месец">›</button>
+    </div>
+    <div class="dow"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="flow" id="flow">
+      <div class="lbl">Менструация на <b id="flowDate">—</b> · сила на потока:</div>
+      <div class="flow-row">
+        <button class="fbtn" data-flow="light">Слаб</button>
+        <button class="fbtn" data-flow="medium">Среден</button>
+        <button class="fbtn" data-flow="heavy">Силен</button>
+        <button class="fbtn clear" id="flowClear">Премахни деня</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status glass" id="status">
+    <div class="big" id="statusBig">—</div>
+    <div class="sub" id="statusSub">—</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" id="stats">
+    <div class="stat glass"><div class="v" id="sCycle">—</div><div class="k">Среден цикъл</div></div>
+    <div class="stat glass"><div class="v" id="sPeriod">—</div><div class="k">Менструация</div></div>
+    <div class="stat glass"><div class="v" id="sVar">—</div><div class="k">Вариация</div></div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <i><span class="dotL" style="background:var(--period)"></span>Менструация</i>
+    <i><span class="dotL" style="border:1px dashed var(--period);background:transparent"></span>Прогноза</i>
+    <i><span class="dotL" style="background:var(--fertile)"></span>Фертилен</i>
+    <i><span class="dotL" style="border:1px solid var(--neon-blue);background:transparent"></span>Днес</i>
+  </div>
+
+  <div class="privacy">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5a6080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Данните ти остават само на това устройство.
+  </div>
+  <p class="disclaimer">
+    ЛУНАРА предоставя образователно съдържание за самонаблюдение, не медицинска
+    грижа, диагноза или контрацепция. Прогнозите са ориентировъчни.
+  </p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- storage (local-first, with in-memory fallback) ---------- */
+  var mem = {};
+  var store = {
+    get:function(k){ try{ var v=localStorage.getItem(k); return v==null?null:v; }catch(e){ return mem[k]!=null?mem[k]:null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+  };
+  var KEY="lunara_cycle_periods";
+  function loadPeriods(){ try{ return JSON.parse(store.get(KEY)||"{}"); }catch(e){ return {}; } }
+  function savePeriods(o){ store.set(KEY, JSON.stringify(o)); }
+  var periods = loadPeriods(); // { "2026-06-03":"medium", ... }
+
+  /* ---------- date helpers ---------- */
+  var MONTHS=["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+  function pad(n){ return n<10?"0"+n:""+n; }
+  function key(y,m,d){ return y+"-"+pad(m+1)+"-"+pad(d); } // m: 0-based
+  function fromKey(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function addDays(s,n){ var d=fromKey(s); d.setDate(d.getDate()+n); return key(d.getFullYear(),d.getMonth(),d.getDate()); }
+  function diffDays(a,b){ return Math.round((fromKey(b)-fromKey(a))/86400000); }
+  function todayKey(){ var d=new Date(); return key(d.getFullYear(),d.getMonth(),d.getDate()); }
+
+  /* ---------- moon (reads real window.LUNAR if present, else computes) ---------- */
+  function computeMoon(s){
+    var ref=Date.UTC(2000,0,6,18,14,0), syn=29.530588853;
+    var days=(fromKey(s).getTime()-ref)/86400000;
+    var p=(days/syn)%1; if(p<0)p+=1;
+    return { illum:(1-Math.cos(2*Math.PI*p))/2, waxing:p<0.5 };
+  }
+  function getMoon(s){
+    if(window.LUNAR && window.LUNAR.days && window.LUNAR.days[s]){
+      var d=window.LUNAR.days[s];
+      return { illum:(typeof d.illum==="number"?d.illum:computeMoon(s).illum), waxing:!!d.waxing };
+    }
+    return computeMoon(s);
+  }
+  function moonSVG(s){
+    var m=getMoon(s), illum=m.illum;
+    var phase=Math.acos(Math.max(-1,Math.min(1,1-2*illum)))/(2*Math.PI);
+    if(!m.waxing) phase=1-phase;
+    var R=10, rx=Math.abs(Math.cos(2*Math.PI*phase))*R;
+    var so=phase<0.5?1:0, si=(Math.cos(2*Math.PI*phase)>0)?so:(1-so);
+    var d="M 0 "+(-R)+" A "+R+" "+R+" 0 0 "+so+" 0 "+R+" A "+rx+" "+R+" 0 0 "+si+" 0 "+(-R)+" Z";
+    return '<svg class="moon" viewBox="-11 -11 22 22"><circle r="10" fill="#2a3152"/><path d="'+d+'" fill="#cdd6f4"/></svg>';
+  }
+
+  /* ---------- next new moon (gentle anchor for irregular cycles) ---------- */
+  function nextNewMoon(fromS){
+    if(window.LUNAR && window.LUNAR.phases){
+      for(var i=0;i<window.LUNAR.phases.length;i++){
+        var ph=window.LUNAR.phases[i];
+        if(ph.type==="NM" && ph.date>=fromS) return ph;
+      }
+    }
+    return null;
+  }
+
+  /* ---------- cycle analysis ---------- */
+  function analyze(){
+    var keys=Object.keys(periods).sort();
+    // cycle starts = period day whose previous calendar day is not a period day
+    var starts=[];
+    for(var i=0;i<keys.length;i++){
+      if(periods[addDays(keys[i],-1)]===undefined) starts.push(keys[i]);
+    }
+    // period lengths per start
+    var pLens=[];
+    for(var s=0;s<starts.length;s++){
+      var len=1, cur=starts[s];
+      while(periods[addDays(cur,len)]!==undefined) len++;
+      pLens.push(len);
+    }
+    // cycle lengths between consecutive starts
+    var cLens=[];
+    for(var c=1;c<starts.length;c++) cLens.push(diffDays(starts[c-1],starts[c]));
+    function mean(a){ return a.length? a.reduce(function(x,y){return x+y;},0)/a.length : null; }
+    var avgC=cLens.length? Math.round(mean(cLens)) : null;
+    var avgP=pLens.length? Math.round(mean(pLens)) : null;
+    var range=cLens.length? Math.max.apply(null,cLens)-Math.min.apply(null,cLens) : null;
+    var regular = cLens.length>=2 && range!==null && range<=9;
+    return { keys:keys, starts:starts, cLens:cLens, pLens:pLens, avgC:avgC, avgP:avgP, range:range, regular:regular,
+             lastStart: starts.length? starts[starts.length-1] : null };
+  }
+
+  /* ---------- prediction set for rendering ---------- */
+  function buildPrediction(a){
+    var pred={ period:{}, fertile:{}, ovu:null };
+    if(a.regular && a.lastStart && a.avgC){
+      var nextStart=addDays(a.lastStart, a.avgC);
+      // show up to 2 predicted cycles ahead
+      for(var c=0;c<2;c++){
+        var st=addDays(a.lastStart, a.avgC*(c+1));
+        for(var d=0; d<(a.avgP||4); d++) pred.period[addDays(st,d)]=true;
+        var ovu=addDays(st,-14);
+        pred.ovu=pred.ovu||ovu;
+        for(var f=-5; f<=1; f++) pred.fertile[addDays(ovu,f)]=true;
+      }
+    }
+    return pred;
+  }
+
+  /* ---------- render ---------- */
+  var view=(function(){ var t=new Date(); var y=t.getFullYear(); if(y<2026)y=2026; if(y>2026)y=2026; var m=(t.getFullYear()===2026)?t.getMonth():5; return {y:2026,m:m}; })();
+  var selected=null;
+
+  var grid=document.getElementById("grid");
+  var calTitle=document.getElementById("calTitle");
+
+  function render(){
+    var a=analyze();
+    var pred=buildPrediction(a);
+    calTitle.textContent=MONTHS[view.m]+" 2026";
+    document.getElementById("prev").disabled=(view.m===0);
+    document.getElementById("next").disabled=(view.m===11);
+
+    grid.innerHTML="";
+    var first=new Date(view.y,view.m,1);
+    var startDow=(first.getDay()+6)%7; // Mon=0
+    var daysIn=new Date(view.y,view.m+1,0).getDate();
+    var tdy=todayKey();
+
+    for(var i=0;i<startDow;i++){ var e=document.createElement("div"); e.className="cell empty"; grid.appendChild(e); }
+
+    for(var d=1;d<=daysIn;d++){
+      var ks=key(view.y,view.m,d);
+      var cell=document.createElement("div");
+      cell.className="cell";
+      cell.setAttribute("data-k",ks);
+      var cls=[];
+      if(ks===tdy) cls.push("today");
+      if(periods[ks]!==undefined) cls.push("period");
+      else if(pred.period[ks]) cls.push("pred");
+      if(pred.fertile[ks] && periods[ks]===undefined) cls.push("fertile");
+      if(pred.ovu===ks) cls.push("ovu");
+      if(selected===ks) cls.push("sel");
+      if(cls.length) cell.className="cell "+cls.join(" ");
+
+      var inner=moonSVG(ks)+'<span class="num">'+d+'</span>';
+      if(periods[ks]!==undefined) inner+='<span class="pdot"></span>';
+      cell.innerHTML=inner;
+      cell.addEventListener("click", onCellClick);
+      grid.appendChild(cell);
+    }
+    renderStatus(a);
+    renderStats(a);
+    renderFlow();
+  }
+
+  function renderStats(a){
+    var box=document.getElementById("stats");
+    var sc=document.getElementById("sCycle"), sp=document.getElementById("sPeriod"), sv=document.getElementById("sVar");
+    if(a.avgC){ sc.innerHTML=a.avgC+'<small> дни</small>'; box.classList.remove("dim"); }
+    else { sc.textContent="—"; box.classList.add("dim"); }
+    sp.innerHTML = a.avgP? a.avgP+'<small> дни</small>' : "—";
+    sv.innerHTML = (a.range!==null)? '±'+a.range+'<small> дни</small>' : "—";
+  }
+
+  function renderStatus(a){
+    var box=document.getElementById("status"), big=document.getElementById("statusBig"), sub=document.getElementById("statusSub");
+    box.className="status glass";
+    var tdy=todayKey();
+
+    if(!a.lastStart){
+      big.textContent="Започни да следиш";
+      sub.textContent="Докосни дните с менструация в календара. След 2 цикъла ще виждаш и прогноза.";
+      return;
+    }
+    var since=diffDays(a.lastStart, tdy);
+
+    if(since>90){
+      box.className="status glass care";
+      big.textContent="Над 3 месеца без менструация";
+      sub.textContent="Това заслужава поглед от акушер-гинеколог или ендокринолог. Понякога тялото има нужда от повече почивка и храна, не от повече усилия.";
+      return;
+    }
+    if(a.regular){
+      var dayInCycle=(since>=0 && since< (a.avgC||35)+10)? (since+1) : null;
+      if(dayInCycle){ big.textContent="Ден "+dayInCycle+" от цикъла"; }
+      else { big.textContent="Цикълът тече"; }
+      var nextStart=addDays(a.lastStart, a.avgC);
+      var toNext=diffDays(tdy,nextStart);
+      sub.textContent= toNext>=0 ? ("Следваща менструация след около "+toNext+" дни (ориентировъчно).") : "Следващата менструация наближава.";
+      return;
+    }
+    // irregular → lunar anchor
+    box.className="status glass anchor";
+    big.textContent="Нередовен ритъм";
+    var nm=nextNewMoon(tdy);
+    sub.textContent = nm
+      ? ("Цикълът ти варира твърде много за точна прогноза — затова те водим по Луната. Следващо новолуние: "+fmtDate(nm.date)+". Нов старт, нежно.")
+      : "Цикълът ти варира твърде много за точна прогноза — затова те водим по лунния ритъм, а не по фалшива дата.";
+  }
+
+  function fmtDate(s){ var d=fromKey(s); return d.getDate()+" "+MONTHS[d.getMonth()].toLowerCase(); }
+
+  /* ---------- interaction ---------- */
+  function onCellClick(e){
+    var ks=e.currentTarget.getAttribute("data-k");
+    selected=ks;
+    render();
+  }
+  function renderFlow(){
+    var flow=document.getElementById("flow");
+    if(!selected){ flow.classList.remove("show"); return; }
+    flow.classList.add("show");
+    document.getElementById("flowDate").textContent=fmtDateFull(selected);
+    var cur=periods[selected];
+    var btns=flow.querySelectorAll(".fbtn[data-flow]");
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-flow")===cur ? "true":"false"); });
+  }
+  function fmtDateFull(s){ var d=fromKey(s); return d.getDate()+" "+MONTHS[d.getMonth()].toLowerCase()+" 2026"; }
+
+  document.getElementById("flow").addEventListener("click", function(e){
+    var b=e.target.closest(".fbtn"); if(!b) return;
+    if(b.id==="flowClear"){ if(selected){ delete periods[selected]; savePeriods(periods); render(); } return; }
+    var f=b.getAttribute("data-flow");
+    if(selected){
+      if(periods[selected]===f) delete periods[selected]; // toggle off
+      else periods[selected]=f;
+      savePeriods(periods); render();
+    }
+  });
+
+  document.getElementById("prev").addEventListener("click", function(){ if(view.m>0){view.m--; selected=null; render();} });
+  document.getElementById("next").addEventListener("click", function(){ if(view.m<11){view.m++; selected=null; render();} });
+
+  render();
+})();
+</script>
+</body>
+</html>

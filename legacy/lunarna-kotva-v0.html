@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лунна котва · ЛУНАРА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#0E1326;
+    --panel:#151D38;
+    --panel-2:#0B1124;
+    --moonlight:#EDE7DA;
+    --silver:#9AA3C2;
+    --silver-dim:#6E769A;
+    --halo:#E9C977;
+    --calm:#88C0CC;
+    --line:rgba(154,163,194,0.14);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #1B244A 0%, var(--midnight) 55%, #090D1C 100%);
+    color:var(--moonlight);
+    min-height:100%;
+    display:flex;
+    justify-content:center;
+    padding:24px 14px 48px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    width:100%;
+    max-width:440px;
+  }
+
+  /* ---- eyebrow ---- */
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--silver-dim);
+    text-align:center;
+    font-weight:600;
+    margin-bottom:26px;
+  }
+  .eyebrow b{color:var(--silver);font-weight:600}
+
+  /* ---- hero / moon ---- */
+  .hero{text-align:center;margin-bottom:34px}
+  .moon-wrap{
+    position:relative;
+    width:168px;height:168px;
+    margin:0 auto 22px;
+    display:grid;place-items:center;
+  }
+  .anchor-ring{
+    position:absolute;inset:-14px;
+    border:1px solid rgba(233,201,119,0.22);
+    border-radius:50%;
+  }
+  .anchor-ring::before{
+    content:"";
+    position:absolute;inset:6px;
+    border-radius:50%;
+    border:1px dashed rgba(154,163,194,0.16);
+  }
+  .moon-glow{
+    position:absolute;inset:0;border-radius:50%;
+    box-shadow:0 0 60px 8px rgba(237,231,218,0.10);
+    animation:glow 9s ease-in-out infinite;
+  }
+  @keyframes glow{50%{box-shadow:0 0 78px 14px rgba(237,231,218,0.16)}}
+  svg.moon{display:block;position:relative;z-index:1}
+
+  .phase-name{
+    font-family:'Playfair Display',serif;
+    font-size:30px;font-weight:600;
+    letter-spacing:0.01em;
+    margin-bottom:8px;
+    line-height:1.1;
+  }
+  .anchor-day{
+    font-size:13px;color:var(--halo);
+    letter-spacing:0.04em;font-weight:600;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .anchor-line{
+    font-size:14.5px;color:var(--silver);
+    line-height:1.55;max-width:330px;margin:0 auto;
+  }
+
+  /* ---- section label ---- */
+  .label{
+    display:flex;align-items:center;gap:12px;
+    font-size:11px;letter-spacing:0.26em;text-transform:uppercase;
+    color:var(--silver-dim);font-weight:600;
+    margin:0 0 16px;
+  }
+  .label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---- capsule cards ---- */
+  .capsule{display:grid;gap:12px;margin-bottom:34px}
+  .card{
+    background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 17px;
+    display:flex;gap:15px;align-items:flex-start;
+    transition:border-color .35s ease, transform .35s ease;
+  }
+  .card.flash{border-color:rgba(136,192,204,0.55)}
+  .card .ic{
+    flex:0 0 38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;
+    background:rgba(136,192,204,0.10);
+    border:1px solid rgba(136,192,204,0.18);
+  }
+  .card .ic.gold{background:rgba(233,201,119,0.10);border-color:rgba(233,201,119,0.20)}
+  .card .ic.leaf{background:rgba(154,200,150,0.09);border-color:rgba(154,200,150,0.18)}
+  .card h3{font-size:15px;font-weight:700;margin-bottom:4px;letter-spacing:0.01em}
+  .card p{font-size:13.5px;color:var(--silver);line-height:1.5}
+  .card .act{
+    margin-top:11px;font-size:12.5px;font-weight:600;
+    color:var(--calm);letter-spacing:0.03em;cursor:pointer;
+    background:none;border:none;padding:0;font-family:inherit;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .card .act:hover{text-decoration:underline}
+
+  /* ---- breathing player ---- */
+  .player{
+    background:radial-gradient(120% 130% at 50% 0%, #1A2348 0%, var(--panel-2) 70%);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:26px 22px 24px;
+    text-align:center;
+    margin-bottom:34px;
+    display:none;
+  }
+  .player.open{display:block}
+  .player .ptitle{
+    font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:4px;
+  }
+  .player .psub{font-size:12.5px;color:var(--silver-dim);margin-bottom:22px}
+
+  .breath{
+    position:relative;width:150px;height:150px;margin:0 auto 8px;
+    display:grid;place-items:center;
+  }
+  .breath .ripple{
+    position:absolute;inset:0;border-radius:50%;
+    border:1px solid rgba(136,192,204,0.35);
+  }
+  .breath .core{
+    width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #Bfe3ea, var(--calm));
+    box-shadow:0 0 30px rgba(136,192,204,0.45);
+  }
+  .breath.run .ripple{animation:breathe 10s ease-in-out infinite}
+  .breath.run .core{animation:breathe-core 10s ease-in-out infinite}
+  @keyframes breathe{
+    0%,100%{transform:scale(.6);opacity:.25}
+    40%{transform:scale(1);opacity:.5}
+  }
+  @keyframes breathe-core{
+    0%,100%{transform:scale(.78)}
+    40%{transform:scale(1.12)}
+  }
+  .breath-label{
+    font-size:13px;color:var(--calm);letter-spacing:0.16em;
+    text-transform:uppercase;font-weight:600;min-height:18px;margin-bottom:18px;
+  }
+
+  .seg{
+    display:inline-flex;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:11px;padding:4px;margin-bottom:8px;gap:4px;
+  }
+  .seg button{
+    font-family:inherit;font-size:12px;font-weight:600;color:var(--silver);
+    background:none;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;
+    letter-spacing:0.02em;
+  }
+  .seg button[aria-pressed="true"]{background:rgba(136,192,204,0.16);color:var(--moonlight)}
+  .mode-note{font-size:11.5px;color:var(--silver-dim);margin-bottom:20px;min-height:16px}
+
+  .play-btn{
+    font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:0.03em;
+    color:var(--midnight);background:var(--moonlight);
+    border:none;border-radius:30px;padding:13px 30px;cursor:pointer;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .play-btn:hover{transform:translateY(-1px)}
+  .play-btn.playing{background:var(--calm)}
+
+  /* ---- symptom logger ---- */
+  .logger{margin-bottom:30px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    font-family:inherit;font-size:13px;font-weight:600;color:var(--silver);
+    background:var(--panel-2);border:1px solid var(--line);
+    border-radius:30px;padding:9px 16px;cursor:pointer;
+    transition:all .22s ease;letter-spacing:0.01em;
+  }
+  .chip:hover{border-color:rgba(154,163,194,0.4)}
+  .chip[aria-pressed="true"]{
+    background:rgba(233,201,119,0.14);
+    border-color:rgba(233,201,119,0.45);
+    color:var(--moonlight);
+  }
+  .logger-note{
+    font-size:13px;color:var(--calm);line-height:1.5;
+    margin-top:14px;min-height:19px;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .logger-note.show{opacity:1}
+  .privacy{
+    font-size:11.5px;color:var(--silver-dim);margin-top:13px;
+    display:flex;align-items:center;gap:7px;
+  }
+
+  /* ---- care card ---- */
+  .care{
+    background:linear-gradient(180deg, rgba(233,201,119,0.06), rgba(11,17,36,0.4));
+    border:1px solid rgba(233,201,119,0.18);
+    border-radius:var(--radius);
+    padding:20px;margin-bottom:26px;
+  }
+  .care h3{font-size:14.5px;font-weight:700;margin-bottom:9px;color:var(--moonlight)}
+  .care p{font-size:13px;color:var(--silver);line-height:1.58;margin-bottom:14px}
+  .care .care-btn{
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--halo);
+    background:rgba(233,201,119,0.10);border:1px solid rgba(233,201,119,0.3);
+    border-radius:24px;padding:10px 18px;cursor:pointer;
+  }
+  .care-reveal{
+    font-size:12.5px;color:var(--silver);line-height:1.55;margin-top:13px;
+    padding-top:13px;border-top:1px solid var(--line);display:none;
+  }
+  .care-reveal.show{display:block}
+  .care-reveal .tag{color:var(--silver-dim);font-style:italic}
+
+  /* ---- footer ---- */
+  .disclaimer{
+    font-size:11px;color:var(--silver-dim);line-height:1.6;text-align:center;
+    padding:0 8px;
+  }
+
+  :focus-visible{outline:2px solid var(--calm);outline-offset:3px;border-radius:6px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="eyebrow">ЛУНАРА · <b>Лунна котва</b></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="moon-wrap">
+      <div class="anchor-ring"></div>
+      <div class="moon-glow"></div>
+      <svg class="moon" width="148" height="148" viewBox="-52 -52 104 104" aria-hidden="true">
+        <defs>
+          <radialGradient id="lit" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#FBF7EE"/>
+            <stop offset="100%" stop-color="#D8CFBC"/>
+          </radialGradient>
+        </defs>
+        <circle r="50" fill="#1A2038"/>
+        <circle r="50" fill="none" stroke="rgba(154,163,194,0.18)" stroke-width="0.6"/>
+        <path id="moonLit" fill="url(#lit)"/>
+      </svg>
+    </div>
+    <div class="phase-name" id="phaseName">—</div>
+    <div class="anchor-day" id="anchorDay">—</div>
+    <p class="anchor-line">
+      Днес тялото ти се води по ритъма на Луната — външно скеле,
+      докато намери своя собствен. Без бързане.
+    </p>
+  </div>
+
+  <!-- DAILY CAPSULE -->
+  <div class="label">Днешната капсула</div>
+  <div class="capsule">
+
+    <div class="card" id="cardNerve">
+      <div class="ic">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#88C0CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5 12H2M22 12h-3"/><circle cx="12" cy="12" r="4"/></svg>
+      </div>
+      <div>
+        <h3>Нервна система</h3>
+        <p id="nerveText">Свали кортизола с тих 7-минутен NSDR. Тялото слиза от „бий се или бягай" към покой.</p>
+        <button class="act" id="openPlayer">Пусни дишащия ритуал →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ic gold">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E9C977" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </div>
+      <div>
+        <h3>Светлинна хигиена</h3>
+        <p id="lightText">—</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ic leaf">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9AC896" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 8-4 14-9 16z"/><path d="M8 17c2-4 5-6 9-7"/></svg>
+      </div>
+      <div>
+        <h3>Подхранване</h3>
+        <p>Добави, не ограничавай. Ако ти се яде — магнезий-богати храни и семена. Без правила, без числа, без вина.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BREATHING PLAYER -->
+  <div class="player" id="player">
+    <div class="ptitle">Дишащ ритуал</div>
+    <div class="psub">Алфа честоти · соматично заземяване</div>
+
+    <div class="breath" id="breath">
+      <div class="ripple"></div>
+      <div class="core"></div>
+    </div>
+    <div class="breath-label" id="breathLabel"></div>
+
+    <div class="seg" role="group" aria-label="Режим на звука">
+      <button id="modeBin" aria-pressed="true">Слушалки</button>
+      <button id="modeIso" aria-pressed="false">Колонка</button>
+    </div>
+    <div class="mode-note" id="modeNote">Бинаурален режим — работи само със слушалки.</div>
+
+    <button class="play-btn" id="playBtn">Пусни</button>
+  </div>
+
+  <!-- SYMPTOM LOGGER -->
+  <div class="logger">
+    <div class="label">Как се чувстваш сега?</div>
+    <div class="chips" id="chips">
+      <button class="chip" aria-pressed="false">Спокойствие</button>
+      <button class="chip" aria-pressed="false">Тревожност</button>
+      <button class="chip" aria-pressed="false">Подуване</button>
+      <button class="chip" aria-pressed="false">Енергия</button>
+      <button class="chip" aria-pressed="false">Крампи</button>
+      <button class="chip" aria-pressed="false">Умора</button>
+    </div>
+    <div class="logger-note" id="loggerNote"></div>
+    <div class="privacy">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6E769A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Данните ти остават на това устройство.
+    </div>
+  </div>
+
+  <!-- CARE CARD -->
+  <div class="care">
+    <h3>Кога да се видиш с лекар</h3>
+    <p>
+      Ако нямаш менструация над 3 месеца, или болка и кървене те спират
+      от ежедневието — това заслужава поглед от специалист. Понякога тялото
+      няма нужда от повече усилия, а от повече почивка и храна.
+    </p>
+    <button class="care-btn" id="careBtn">Покажи към кого</button>
+    <div class="care-reveal" id="careReveal">
+      Първа стъпка: акушер-гинеколог или ендокринолог. Ако храненето и
+      тренировките се усещат като източник на напрежение, помощта на
+      специалист в тази област също е важна и нормална.
+      <br><span class="tag">[Проверен регионален ресурс за подкрепа — да се добави преди пускане.]</span>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    ЛУНАРА предоставя образователно съдържание за самогрижа, не медицинска
+    грижа и не диагноза. При спешност потърси лекар.
+  </p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- MOON PHASE ---------- */
+  function moonPhase(date){
+    // synodic months since known new moon 2000-01-06 18:14 UTC
+    var ref = Date.UTC(2000,0,6,18,14,0);
+    var syn = 29.530588853;
+    var days = (date.getTime() - ref) / 86400000;
+    var p = (days / syn) % 1;
+    if(p < 0) p += 1;
+    return p; // 0=new, .5=full
+  }
+  function illum(p){ return (1 - Math.cos(2*Math.PI*p)) / 2; }
+
+  function litPath(p, R){
+    var phi = p * 2 * Math.PI;
+    var m = Math.cos(phi);
+    var sweepOuter = p < 0.5 ? 1 : 0;
+    var rx = Math.abs(m) * R;
+    var sweepInner = (m > 0) ? sweepOuter : (1 - sweepOuter);
+    return "M 0 " + (-R) +
+           " A " + R + " " + R + " 0 0 " + sweepOuter + " 0 " + R +
+           " A " + rx + " " + R + " 0 0 " + sweepInner + " 0 " + (-R) + " Z";
+  }
+
+  function phaseName(p){
+    if(p < 0.03 || p > 0.97) return "Новолуние";
+    if(p < 0.22) return "Растящ сърп";
+    if(p < 0.28) return "Първа четвърт";
+    if(p < 0.47) return "Растяща луна";
+    if(p < 0.53) return "Пълнолуние";
+    if(p < 0.72) return "Намаляваща луна";
+    if(p < 0.78) return "Последна четвърт";
+    return "Намаляващ сърп";
+  }
+
+  function lightHygiene(p){
+    if(p < 0.15 || p > 0.85)
+      return "Тази вечер: пълна тъмнина. Без екрани час преди сън — така мелатонинът се вдига най-силно.";
+    if(p > 0.40 && p < 0.60)
+      return "Пълнолунието често разбутва съня. Тази вечер — меко затихване и без късни екрани.";
+    return "Дръж вечерите тъмни и хладни. Синята светлина късно вечер обърква вътрешния часовник.";
+  }
+
+  var now = new Date();
+  var p = moonPhase(now);
+  document.getElementById("phaseName").textContent = phaseName(p);
+  document.getElementById("lightText").textContent = lightHygiene(p);
+  document.getElementById("moonLit").setAttribute("d", litPath(p, 50));
+
+  var lunarDay = Math.floor(p * 29.530588853) + 1;
+  document.getElementById("anchorDay").textContent =
+    "Лунен ден " + lunarDay + " · " + Math.round(illum(p)*100) + "% осветена";
+
+  /* ---------- BREATHING PLAYER ---------- */
+  var player = document.getElementById("player");
+  var openBtn = document.getElementById("openPlayer");
+  openBtn.addEventListener("click", function(){
+    player.classList.add("open");
+    player.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  var mode = "binaural";
+  var modeBin = document.getElementById("modeBin");
+  var modeIso = document.getElementById("modeIso");
+  var modeNote = document.getElementById("modeNote");
+
+  function setMode(m){
+    mode = m;
+    modeBin.setAttribute("aria-pressed", m==="binaural");
+    modeIso.setAttribute("aria-pressed", m==="isochronic");
+    modeNote.textContent = m==="binaural"
+      ? "Бинаурален режим — работи само със слушалки."
+      : "Изохронен режим — работи и през колонката на телефона.";
+    if(playing){ stopAudio(); startAudio(); }
+  }
+  modeBin.addEventListener("click", function(){ setMode("binaural"); });
+  modeIso.addEventListener("click", function(){ setMode("isochronic"); });
+
+  /* ---- Web Audio engine (real) ---- */
+  var ctx = null, nodes = null, playing = false;
+  var CARRIER = 174, BEAT = 8; // alpha-band
+
+  function startAudio(){
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+    if(ctx.state === "suspended") ctx.resume();
+    var master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    if(mode === "binaural"){
+      var oscL = ctx.createOscillator(), oscR = ctx.createOscillator();
+      var panL = ctx.createStereoPanner(), panR = ctx.createStereoPanner();
+      panL.pan.value = -1; panR.pan.value = 1;
+      oscL.type = oscR.type = "sine";
+      oscL.frequency.value = CARRIER;
+      oscR.frequency.value = CARRIER + BEAT;
+      oscL.connect(panL).connect(master);
+      oscR.connect(panR).connect(master);
+      oscL.start(); oscR.start();
+      nodes = { osc:[oscL,oscR], master:master };
+    } else {
+      var osc = ctx.createOscillator();
+      osc.type = "sine"; osc.frequency.value = CARRIER;
+      var gate = ctx.createGain(); gate.gain.value = 0.5;
+      var lfo = ctx.createOscillator(); lfo.type = "square"; lfo.frequency.value = BEAT;
+      var lfoGain = ctx.createGain(); lfoGain.gain.value = 0.5;
+      lfo.connect(lfoGain).connect(gate.gain);
+      osc.connect(gate).connect(master);
+      osc.start(); lfo.start();
+      nodes = { osc:[osc,lfo], master:master };
+    }
+    master.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 1.2);
+  }
+
+  function stopAudio(){
+    if(!nodes) return;
+    var n = nodes; nodes = null;
+    try{ n.master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6); }catch(e){}
+    setTimeout(function(){
+      n.osc.forEach(function(o){ try{ o.stop(); }catch(e){} });
+    }, 700);
+  }
+
+  /* ---- play/pause + breathing visual ---- */
+  var playBtn = document.getElementById("playBtn");
+  var breath = document.getElementById("breath");
+  var breathLabel = document.getElementById("breathLabel");
+  var breathTimer = null;
+
+  function runBreath(){
+    breath.classList.add("run");
+    var t0 = Date.now();
+    function tick(){
+      var t = ((Date.now() - t0) % 10000) / 1000; // 10s cycle
+      breathLabel.textContent = t < 4 ? "Вдишай…" : "Издишай…";
+    }
+    tick();
+    breathTimer = setInterval(tick, 250);
+  }
+  function stopBreath(){
+    breath.classList.remove("run");
+    breathLabel.textContent = "";
+    if(breathTimer){ clearInterval(breathTimer); breathTimer = null; }
+  }
+
+  playBtn.addEventListener("click", function(){
+    playing = !playing;
+    if(playing){
+      startAudio(); runBreath();
+      playBtn.textContent = "Спри"; playBtn.classList.add("playing");
+    } else {
+      stopAudio(); stopBreath();
+      playBtn.textContent = "Пусни"; playBtn.classList.remove("playing");
+    }
+  });
+
+  /* ---------- SYMPTOM LOGGER ---------- */
+  var notes = {
+    "Тревожност":"Подбрах ти по-дълъг успокояващ ритуал — нервната система е приоритет днес.",
+    "Крампи":"Топлина, бавно дишане и магнезий-богата храна може да отпуснат спазъма.",
+    "Подуване":"Нежно движение и вода помагат повече от ограничения.",
+    "Умора":"Това е сигнал за почивка, не за повече. Дай си тих ден.",
+    "Енергия":"Хубаво. Насочи я към нещо, което те храни — без да се пресилваш.",
+    "Спокойствие":"Задръж това усещане. То е целта на котвата."
+  };
+  var cardNerve = document.getElementById("cardNerve");
+  var loggerNote = document.getElementById("loggerNote");
+  var chips = document.getElementById("chips");
+
+  chips.addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(!chip) return;
+    var on = chip.getAttribute("aria-pressed") === "true";
+    chip.setAttribute("aria-pressed", !on);
+    var label = chip.textContent.trim();
+
+    if(!on && notes[label]){
+      loggerNote.textContent = notes[label];
+      loggerNote.classList.add("show");
+    }
+    if(!on && (label === "Тревожност" || label === "Крампи")){
+      cardNerve.classList.add("flash");
+      setTimeout(function(){ cardNerve.classList.remove("flash"); }, 2200);
+    }
+    // if nothing selected, clear note
+    if(!chips.querySelector('[aria-pressed="true"]')){
+      loggerNote.classList.remove("show");
+    }
+  });
+
+  /* ---------- CARE REVEAL ---------- */
+  var careBtn = document.getElementById("careBtn");
+  var careReveal = document.getElementById("careReveal");
+  careBtn.addEventListener("click", function(){
+    var open = careReveal.classList.toggle("show");
+    careBtn.textContent = open ? "Скрий" : "Покажи към кого";
+  });
+
+})();
+</script>
+</body>
+</html>

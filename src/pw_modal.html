@@ -1,0 +1,179 @@
+<!-- ============================================================
+     ЛУННА КОТВА — премиум модал (paywall + съдържание)
+     Демо/прототип: локално отключване (localStorage), без реално плащане.
+     ============================================================ -->
+<div class="pwmodal-overlay" id="pwModal">
+  <div class="pwmodal">
+    <button class="mclose" id="pwModalClose" aria-label="Затвори">✕</button>
+
+    <!-- ЗАКЛЮЧЕНО: витрина -->
+    <div id="pwLocked">
+      <div class="pweyebrow">ЛУНАРА · Премиум</div>
+      <h2 class="pwtitle">Лунна котва</h2>
+      <p class="pwsub">Дневен ритуал за нервната система и честно проследяване на цикъла — закотвени за истинската Луна на 2026, не за измислена.</p>
+
+      <ul class="pwfeatures">
+        <li><span class="b">✦</span> Дневен аудио ритуал (NSDR/дишане) — бинаурален режим за слушалки и изохронен за колонка</li>
+        <li><span class="b">✦</span> Календар на цикъла с реалната лунна фаза за всеки ден от 2026</li>
+        <li><span class="b">✦</span> Честни прогнози — само когато данните ги позволяват; при нередовен цикъл получаваш лунна котва, не фалшива дата</li>
+        <li><span class="b">✦</span> Разпознаване на модели в симптомите + обобщение, което може да покажеш на лекар</li>
+        <li><span class="b">✦</span> Локално и поверително — данните остават на това устройство</li>
+      </ul>
+
+      <div class="pwprice-row">
+        <button class="pwplan" id="pwPlanMonthly" data-plan="monthly" aria-pressed="true">
+          <div class="pwplan-name">Месечен</div>
+          <div class="pwplan-val">9.90 лв<span>/мес</span></div>
+        </button>
+        <button class="pwplan" id="pwPlanYearly" data-plan="yearly" aria-pressed="false">
+          <div class="pwplan-badge">-34%</div>
+          <div class="pwplan-name">Годишен</div>
+          <div class="pwplan-val">79 лв<span>/год</span></div>
+        </button>
+      </div>
+
+      <button class="pwbuy" id="pwBuyBtn">Купи — <span id="pwBuyPrice">9.90 лв/мес</span></button>
+      <div class="pwdemo-note">⚠ Демо режим за целите на представянето — симулирано плащане, без реална карта или таксуване.</div>
+    </div>
+
+    <!-- ОБРАБОТКА -->
+    <div id="pwProcessing" style="display:none">
+      <div class="pwspinner"></div>
+      <div class="pwprocessing-text">Обработване на плащането…</div>
+    </div>
+
+    <!-- УСПЕХ -->
+    <div id="pwSuccess" style="display:none">
+      <div class="pwcheck">✓</div>
+      <h2 class="pwtitle" style="text-align:center">Добре дошла в Лунна котва</h2>
+      <p class="pwsub" style="text-align:center;margin-left:auto;margin-right:auto">Достъпът е отключен на това устройство.</p>
+      <button class="pwbuy" id="pwEnterBtn">Влез в модула →</button>
+    </div>
+
+    <!-- ОТКЛЮЧЕН МОДУЛ -->
+    <div id="pwUnlocked" style="display:none">
+      <div class="pweyebrow">ЛУНАРА · Лунна котва</div>
+      <div class="pwtabs">
+        <button class="pwtab" id="pwTabRitual" data-tab="ritual" aria-pressed="true">Дневен ритуал</button>
+        <button class="pwtab" id="pwTabCycle" data-tab="cycle" aria-pressed="false">Моят цикъл</button>
+        <button class="pwtab" id="pwTabInsights" data-tab="insights" aria-pressed="false">Прозрения</button>
+      </div>
+
+      <!-- ---- РИТУАЛ ---- -->
+      <div id="pwPaneRitual" class="pwpane">
+        <div class="pwr-status" id="pwPhaseName">—</div>
+        <div class="pwr-day" id="pwAnchorDay">—</div>
+        <div class="pwr-why" id="pwWhyNote"></div>
+
+        <div class="pwr-capsule">
+          <div class="pwr-card" id="pwCardNerve">
+            <div class="ic">◐</div>
+            <div>
+              <h4 id="pwRitualName">Нервна система</h4>
+              <p id="pwRitualDesc">Свали кортизола с тих ритуал. Тялото слиза от „бий се или бягай“ към покой.</p>
+              <button class="pwr-act" id="pwOpenPlayer">Пусни дишащия ритуал →</button>
+            </div>
+          </div>
+          <div class="pwr-card">
+            <div class="ic">☾</div>
+            <div>
+              <h4>Светлинна хигиена</h4>
+              <p id="pwLightText">—</p>
+            </div>
+          </div>
+          <div class="pwr-card">
+            <div class="ic">✦</div>
+            <div>
+              <h4>Подхранване</h4>
+              <p id="pwFoodText">Добави, не ограничавай — без правила, без числа, без вина.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="pwPlayer">
+          <div class="pwr-breath" id="pwBreath"><div class="ripple"></div><div class="core"></div></div>
+          <div class="pwr-breath-label" id="pwBreathLabel"></div>
+          <div class="pwr-seg" role="group" aria-label="Режим на звука">
+            <button id="pwModeBin" aria-pressed="true">Слушалки</button>
+            <button id="pwModeIso" aria-pressed="false">Колонка</button>
+          </div>
+          <div class="pwr-mode-note" id="pwModeNote">Бинаурален режим — работи само със слушалки.</div>
+          <button class="pwr-play" id="pwPlayBtn">Пусни</button>
+        </div>
+
+        <div class="pwr-chips" id="pwChips">
+          <button class="pwchip" aria-pressed="false">Спокойствие</button>
+          <button class="pwchip" aria-pressed="false">Тревожност</button>
+          <button class="pwchip" aria-pressed="false">Подуване</button>
+          <button class="pwchip" aria-pressed="false">Енергия</button>
+          <button class="pwchip" aria-pressed="false">Крампи</button>
+          <button class="pwchip" aria-pressed="false">Умора</button>
+        </div>
+        <div class="pwr-note" id="pwLoggerNote"></div>
+
+        <div class="pwr-care">
+          <h4>Кога да се видиш с лекар</h4>
+          <p>Ако нямаш менструация над 3 месеца, или болка и кървене те спират от ежедневието — това заслужава поглед от специалист.</p>
+          <button class="pwr-care-btn" id="pwCareBtn">Покажи към кого</button>
+          <div class="pwr-care-reveal" id="pwCareReveal">
+            Първа стъпка: акушер-гинеколог или ендокринолог.
+            <br><span class="tag">[Проверен регионален ресурс за подкрепа — да се добави преди пускане.]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- ЦИКЪЛ ---- -->
+      <div id="pwPaneCycle" class="pwpane" style="display:none">
+        <div class="pwc-head">
+          <button class="pwc-nav" id="pwPrev" aria-label="Предишен месец">‹</button>
+          <div class="pwc-title" id="pwCalTitle">—</div>
+          <button class="pwc-nav" id="pwNext" aria-label="Следващ месец">›</button>
+        </div>
+        <div class="pwc-dow"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+        <div class="pwc-grid" id="pwGrid"></div>
+
+        <div class="pwc-flow" id="pwFlow">
+          <div class="lbl">Менструация на <b id="pwFlowDate">—</b> · сила на потока:</div>
+          <div class="pwc-flow-row">
+            <button class="pwc-fbtn" data-flow="light">Слаб</button>
+            <button class="pwc-fbtn" data-flow="medium">Среден</button>
+            <button class="pwc-fbtn" data-flow="heavy">Силен</button>
+            <button class="pwc-fbtn clear" id="pwFlowClear">Премахни</button>
+          </div>
+        </div>
+
+        <div class="pwc-status" id="pwStatus">
+          <div class="big" id="pwStatusBig">—</div>
+          <div class="sub" id="pwStatusSub">—</div>
+        </div>
+
+        <div class="pwc-stats">
+          <div class="pwc-stat"><div class="v" id="pwSCycle">—</div><div class="k">Ср. цикъл</div></div>
+          <div class="pwc-stat"><div class="v" id="pwSPeriod">—</div><div class="k">Менструация</div></div>
+          <div class="pwc-stat"><div class="v" id="pwSVar">—</div><div class="k">Вариация</div></div>
+        </div>
+
+        <div class="pwc-legend">
+          <i><span class="pwc-dot" style="background:#a78bfa"></span>Менструация</i>
+          <i><span class="pwc-dot" style="border:1px dashed #a78bfa;background:transparent"></span>Прогноза</i>
+          <i><span class="pwc-dot" style="border:1px solid #93c5fd;background:transparent"></span>Днес</i>
+        </div>
+        <p style="font-size:10.5px;color:var(--faint);line-height:1.5;text-align:center">
+          Данните остават само на това устройство. Прогнозите са ориентировъчни, не медицински съвет.
+        </p>
+      </div>
+
+      <!-- ---- ПРОЗРЕНИЯ ---- -->
+      <div id="pwPaneInsights" class="pwpane" style="display:none">
+        <p style="font-size:11px;color:var(--faint);line-height:1.55;margin-bottom:18px">
+          Показваме твоите собствени модели от логнатите данни — не диагноза, и не твърдение, че Луната подобрява цикъла ти.
+          Помагаме ти да разбереш ритъма си и да намериш кое работи за теб.
+        </p>
+        <div id="pwInsightsBody"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
