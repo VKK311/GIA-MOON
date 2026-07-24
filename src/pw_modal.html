@@ -1,9 +1,10 @@
 <!-- ============================================================
-     ЛУННА КОТВА — премиум модал (paywall + съдържание)
+     ЛУННА КОТВА — премиум модал (paywall + онбординг + съдържание)
      Демо/прототип: локално отключване (localStorage), без реално плащане.
      ============================================================ -->
 <div class="pwmodal-overlay" id="pwModal">
   <div class="pwmodal">
+    <div class="pw-cosmos" aria-hidden="true"><i class="pw-stars-a"></i><i class="pw-stars-b"></i><i class="pw-stars-c"></i><i class="pw-dust"></i></div>
     <button class="mclose" id="pwModalClose" aria-label="Затвори">✕</button>
 
     <!-- ЗАКЛЮЧЕНО: витрина -->
@@ -13,6 +14,7 @@
       <p class="pwsub">Дневен ритуал за нервната система и честно проследяване на цикъла — закотвени за истинската Луна на 2026, не за измислена.</p>
 
       <ul class="pwfeatures">
+        <li><span class="b">✦</span> Личен прочит на всеки ден — твоят цикъл, Луната и това как се чувстваш, в един наратив</li>
         <li><span class="b">✦</span> Дневен аудио ритуал (NSDR/дишане) — бинаурален режим за слушалки и изохронен за колонка</li>
         <li><span class="b">✦</span> Календар на цикъла с реалната лунна фаза за всеки ден от 2026</li>
         <li><span class="b">✦</span> Честни прогнози — само когато данните ги позволяват; при нередовен цикъл получаваш лунна котва, не фалшива дата</li>
@@ -23,7 +25,7 @@
       <div class="pwprice-row">
         <button class="pwplan" id="pwPlanMonthly" data-plan="monthly" aria-pressed="true">
           <div class="pwplan-name">Месечен</div>
-          <div class="pwplan-val">9.90 лв<span>/мес</span></div>
+          <div class="pwplan-val">9,90 лв<span>/мес</span></div>
         </button>
         <button class="pwplan" id="pwPlanYearly" data-plan="yearly" aria-pressed="false">
           <div class="pwplan-badge">-34%</div>
@@ -32,7 +34,7 @@
         </button>
       </div>
 
-      <button class="pwbuy" id="pwBuyBtn">Купи — <span id="pwBuyPrice">9.90 лв/мес</span></button>
+      <button class="pwbuy" id="pwBuyBtn">Купи — <span id="pwBuyPrice">9,90 лв/мес</span></button>
       <div class="pwdemo-note">⚠ Демо режим за целите на представянето — симулирано плащане, без реална карта или таксуване.</div>
     </div>
 
@@ -50,68 +52,162 @@
       <button class="pwbuy" id="pwEnterBtn">Влез в модула →</button>
     </div>
 
+    <!-- ОНБОРДИНГ: 3 стъпки, веднъж, всичко по избор -->
+    <div id="pwOnboarding" style="display:none">
+      <div class="pwob-dots" aria-hidden="true"><i id="pwObDot1" class="on"></i><i id="pwObDot2"></i><i id="pwObDot3"></i></div>
+
+      <div class="pwob-step" id="pwObStep1">
+        <div class="pweyebrow">Стъпка 1 от 3</div>
+        <h2 class="pwtitle">Разкажи ни за себе си</h2>
+        <p class="pwsub">Всичко тук е по избор и остава само на това устройство. Помага ни да настроим съветите към теб — не да те съди.</p>
+
+        <label class="pwob-lbl" for="pwObAge">Възраст</label>
+        <input type="number" id="pwObAge" class="pwob-input" min="18" max="55" inputmode="numeric" placeholder="напр. 29" aria-label="Възраст (по избор)">
+
+        <div class="pwob-lbl">Контрацепция</div>
+        <div class="pwob-chips" id="pwObContra" role="group" aria-label="Контрацепция (по избор)">
+          <button type="button" class="pwchip" data-v="none" aria-pressed="false">Не</button>
+          <button type="button" class="pwchip" data-v="pill" aria-pressed="false">Хапче</button>
+          <button type="button" class="pwchip" data-v="ring" aria-pressed="false">Пръстен</button>
+          <button type="button" class="pwchip" data-v="iud" aria-pressed="false">Спирала</button>
+          <button type="button" class="pwchip" data-v="other" aria-pressed="false">Друго</button>
+          <button type="button" class="pwchip" data-v="na" aria-pressed="false">Не казвам</button>
+        </div>
+
+        <div class="pwob-lbl">Съпътстващи състояния</div>
+        <div class="pwob-chips" id="pwObCond" role="group" aria-label="Съпътстващи състояния (по избор, повече от едно)">
+          <button type="button" class="pwchip" data-v="pcos" aria-pressed="false">PCOS</button>
+          <button type="button" class="pwchip" data-v="endo" aria-pressed="false">Ендометриоза</button>
+          <button type="button" class="pwchip" data-v="hypo" aria-pressed="false">Хипотиреоидизъм</button>
+          <button type="button" class="pwchip" data-v="none" aria-pressed="false">Без</button>
+          <button type="button" class="pwchip" data-v="na" aria-pressed="false">Не казвам</button>
+        </div>
+
+        <button class="pwbuy pwob-next" id="pwObNext1">Продължи →</button>
+        <button class="pwob-skip" id="pwObSkip1">Пропусни тази стъпка</button>
+      </div>
+
+      <div class="pwob-step" id="pwObStep2" style="display:none">
+        <div class="pweyebrow">Стъпка 2 от 3</div>
+        <h2 class="pwtitle">Кога започна последната ти менструация?</h2>
+        <p class="pwsub">Избери първия ден — така още от днес виждаш реалната си фаза, не само лунната. Останалите дни можеш да отбележиш после в „Моят цикъл“.</p>
+        <div id="pwObCal"></div>
+        <button class="pwbuy pwob-next" id="pwObNext2" disabled>Продължи →</button>
+        <button class="pwob-skip" id="pwObSkip2">Не знам точно</button>
+      </div>
+
+      <div class="pwob-step" id="pwObStep3" style="display:none">
+        <div class="pweyebrow">Стъпка 3 от 3</div>
+        <h2 class="pwtitle">Всичко е готово</h2>
+        <div class="pwob-summary" id="pwObSummary"></div>
+        <button class="pwbuy" id="pwObEnter">Влез в Лунна котва ✦</button>
+      </div>
+    </div>
+
     <!-- ОТКЛЮЧЕН МОДУЛ -->
     <div id="pwUnlocked" style="display:none">
       <div class="pweyebrow">ЛУНАРА · Лунна котва</div>
       <div class="pwtabs">
-        <button class="pwtab" id="pwTabRitual" data-tab="ritual" aria-pressed="true">Дневен ритуал</button>
+        <button class="pwtab" id="pwTabRitual" data-tab="ritual" aria-pressed="true">Днес</button>
         <button class="pwtab" id="pwTabCycle" data-tab="cycle" aria-pressed="false">Моят цикъл</button>
         <button class="pwtab" id="pwTabInsights" data-tab="insights" aria-pressed="false">Прозрения</button>
       </div>
 
-      <!-- ---- РИТУАЛ ---- -->
+      <!-- ---- ДНЕС ---- -->
       <div id="pwPaneRitual" class="pwpane">
-        <div class="pwr-status" id="pwPhaseName">—</div>
-        <div class="pwr-day" id="pwAnchorDay">—</div>
-        <div class="pwr-why" id="pwWhyNote"></div>
 
-        <div class="pwr-capsule">
-          <div class="pwr-card" id="pwCardNerve">
-            <div class="ic">◐</div>
-            <div>
-              <h4 id="pwRitualName">Нервна система</h4>
-              <p id="pwRitualDesc">Свали кортизола с тих ритуал. Тялото слиза от „бий се или бягай“ към покой.</p>
-              <button class="pwr-act" id="pwOpenPlayer">Пусни дишащия ритуал →</button>
+        <!-- 1. Hero: трисигнален синтез -->
+        <div class="pw-panel pw-hero" id="pwHero">
+          <div class="pw-hero-top">
+            <div class="pw-moonviz" id="pwMoonViz" aria-hidden="true"><i class="pw-moon-shadow" id="pwMoonShadow"></i></div>
+            <div class="pw-hero-head">
+              <div class="pw-hero-date" id="pwHeroDate">—</div>
+              <h3 class="pw-hero-title" id="pwHeroTitle">—</h3>
             </div>
           </div>
-          <div class="pwr-card">
-            <div class="ic">☾</div>
-            <div>
-              <h4>Светлинна хигиена</h4>
-              <p id="pwLightText">—</p>
-            </div>
+          <p class="pw-hero-narrative" id="pwHeroNarrative">—</p>
+          <div class="pw-energy">
+            <span class="pw-energy-lbl">Енергия</span>
+            <div class="pw-energy-track" role="img" aria-label="Очаквано ниво на енергия за деня"><i class="pw-energy-fill" id="pwEnergyFill"></i></div>
+            <span class="pw-energy-val" id="pwEnergyVal">—</span>
           </div>
-          <div class="pwr-card">
-            <div class="ic">✦</div>
-            <div>
-              <h4>Подхранване</h4>
-              <p id="pwFoodText">Добави, не ограничавай — без правила, без числа, без вина.</p>
-            </div>
+          <div class="pw-badges" id="pwHeroBadges"></div>
+        </div>
+
+        <!-- 2 + 3. Лунна и циклична карта -->
+        <div class="pw-duo">
+          <div class="pw-panel pw-mini" id="pwMoonCard">
+            <div class="pw-mini-h">☾ Луната днес</div>
+            <div class="pw-mini-big" id="pwMoonPhaseName">—</div>
+            <div class="pw-mini-rows" id="pwMoonRows"></div>
+          </div>
+          <div class="pw-panel pw-mini" id="pwCycleCard">
+            <div class="pw-mini-h">◌ Твоят цикъл</div>
+            <div class="pw-mini-big" id="pwCycleBig">—</div>
+            <div class="pw-mini-rows" id="pwCycleRows"></div>
           </div>
         </div>
 
-        <div id="pwPlayer">
-          <div class="pwr-breath" id="pwBreath"><div class="ripple"></div><div class="core"></div></div>
-          <div class="pwr-breath-label" id="pwBreathLabel"></div>
-          <div class="pwr-seg" role="group" aria-label="Режим на звука">
-            <button id="pwModeBin" aria-pressed="true">Слушалки</button>
-            <button id="pwModeIso" aria-pressed="false">Колонка</button>
+        <!-- 4. Бърз лог: 10 чипа -->
+        <div class="pw-panel">
+          <div class="pw-panel-h">Как се чувстваш днес?</div>
+          <div class="pwr-chips" id="pwChips">
+            <button class="pwchip" aria-pressed="false">Спокойствие</button>
+            <button class="pwchip" aria-pressed="false">Тревожност</button>
+            <button class="pwchip" aria-pressed="false">Подуване</button>
+            <button class="pwchip" aria-pressed="false">Енергия</button>
+            <button class="pwchip" aria-pressed="false">Крампи</button>
+            <button class="pwchip" aria-pressed="false">Умора</button>
+            <button class="pwchip" aria-pressed="false">Либидо</button>
+            <button class="pwchip" aria-pressed="false">Ниско настроение</button>
+            <button class="pwchip" aria-pressed="false">Лош сън</button>
+            <button class="pwchip" aria-pressed="false">Главоболие</button>
           </div>
-          <div class="pwr-mode-note" id="pwModeNote">Бинаурален режим — работи само със слушалки.</div>
-          <button class="pwr-play" id="pwPlayBtn">Пусни</button>
+          <div class="pwr-note" id="pwLoggerNote"></div>
         </div>
 
-        <div class="pwr-chips" id="pwChips">
-          <button class="pwchip" aria-pressed="false">Спокойствие</button>
-          <button class="pwchip" aria-pressed="false">Тревожност</button>
-          <button class="pwchip" aria-pressed="false">Подуване</button>
-          <button class="pwchip" aria-pressed="false">Енергия</button>
-          <button class="pwchip" aria-pressed="false">Крампи</button>
-          <button class="pwchip" aria-pressed="false">Умора</button>
+        <!-- 5. Ритуал -->
+        <div class="pw-panel" id="pwCardNerve">
+          <div class="pw-panel-h">Ритуал за днес</div>
+          <h4 class="pw-ritual-name" id="pwRitualName">—</h4>
+          <p class="pw-ritual-desc" id="pwRitualDesc">—</p>
+          <div class="pwr-why" id="pwWhyNote"></div>
+          <button class="pwr-act" id="pwOpenPlayer">Пусни дишащия ритуал →</button>
+          <div id="pwPlayer">
+            <div class="pwr-breath" id="pwBreath"><div class="ripple"></div><div class="core"></div></div>
+            <div class="pwr-breath-label" id="pwBreathLabel"></div>
+            <div class="pwr-seg" role="group" aria-label="Режим на звука">
+              <button id="pwModeBin" aria-pressed="true">Слушалки</button>
+              <button id="pwModeIso" aria-pressed="false">Колонка</button>
+            </div>
+            <div class="pwr-mode-note" id="pwModeNote">Бинаурален режим — работи само със слушалки.</div>
+            <button class="pwr-play" id="pwPlayBtn">Пусни</button>
+          </div>
         </div>
-        <div class="pwr-note" id="pwLoggerNote"></div>
 
-        <div class="pwr-care">
+        <!-- 6. Храна + Светлина -->
+        <div class="pw-duo">
+          <div class="pw-panel pw-mini">
+            <div class="pw-mini-h">✦ Подхранване</div>
+            <p class="pw-mini-p" id="pwFoodText">Добави, не ограничавай — без правила, без числа, без вина.</p>
+          </div>
+          <div class="pw-panel pw-mini">
+            <div class="pw-mini-h">☾ Светлина</div>
+            <p class="pw-mini-p" id="pwLightText">—</p>
+          </div>
+        </div>
+
+        <!-- 7. Грижа към себе си (условен, при self_care) -->
+        <div class="pw-panel pw-selfcare" id="pwSelfCare" style="display:none">
+          <span class="ic" aria-hidden="true">☽</span>
+          <div>
+            <h4>Днес е ден за грижа към себе си</h4>
+            <p>Сигналите на деня сочат в една посока — по-малко изисквания, повече мекота. Топла храна, топла вода, ранна вечер. Това е достатъчно.</p>
+          </div>
+        </div>
+
+        <!-- 8. Кога да се видиш с лекар -->
+        <div class="pw-panel pwr-care">
           <h4>Кога да се видиш с лекар</h4>
           <p>Ако нямаш менструация над 3 месеца, или болка и кървене те спират от ежедневието — това заслужава поглед от специалист.</p>
           <button class="pwr-care-btn" id="pwCareBtn">Покажи към кого</button>
@@ -176,4 +272,8 @@
   </div>
 </div>
 
-
+<!-- Плаваща точка на таблото: днешното заглавие, вход с едно докосване -->
+<button class="pw-fab" id="pwFab" style="display:none" aria-label="Отвори Лунна котва">
+  <span class="pw-fab-star" aria-hidden="true">✦</span>
+  <span class="pw-fab-text" id="pwFabText">Днес</span>
+</button>

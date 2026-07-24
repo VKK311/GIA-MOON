@@ -2,12 +2,25 @@
    ЛУННА КОТВА — премиум модул (CTA карта, paywall модал, съдържание)
    Демо/прототип: локално отключване, без реално плащане.
    ============================================================ */
+
+/* ---- космически токъни ---- */
+:root{
+  --cosmic-violet:167,139,250;
+  --cosmic-blue:59,130,246;
+  --cosmic-pink:236,72,153;
+  --cosmic-gold:251,191,36;
+  --cosmic-panel:rgba(255,255,255,.03);
+  --cosmic-panel-border:rgba(167,139,250,.14);
+  --cosmic-glow:0 0 30px -10px rgba(167,139,250,.15);
+}
+
 .pwcard{position:relative;overflow:hidden}
 .pwcard-badge{position:absolute;top:14px;right:14px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
   padding:3px 9px;border-radius:20px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35);color:var(--neon-purple);font-weight:600}
 .pwcard h3{display:flex;align-items:center;gap:8px}
 .pwlock{font-size:12px;opacity:.75}
-.pwcard-desc{font-size:12.5px;line-height:1.55;color:var(--muted);margin:8px 0 14px;font-weight:300}
+.pwcard-desc{font-size:12.5px;line-height:1.55;color:var(--muted);margin:8px 0 14px;font-weight:300;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pwcard-btn{width:100%;padding:10px 16px;border-radius:10px;border:1px solid rgba(167,139,250,.35);
   background:rgba(167,139,250,.08);color:var(--white);font-size:12.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:.25s;font-family:inherit}
 .pwcard-btn:hover{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.15)}
@@ -15,12 +28,49 @@
 .pwmodal-overlay{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding:20px;
   overflow-y:auto;background:rgba(2,3,8,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .pwmodal-overlay.open{display:flex}
-.pwmodal{max-width:640px;width:100%;padding:36px 34px 32px;position:relative;margin:auto;
-  background:rgba(10,11,20,.97);border:1px solid rgba(167,139,250,.28);border-radius:22px;
+
+/* модалът: nebula фон от 3 radial-gradient слоя + звездно небе в ::before/::after на .pw-cosmos */
+.pwmodal{max-width:640px;width:100%;padding:36px 34px 32px;position:relative;margin:auto;overflow:hidden;
+  background:
+    radial-gradient(ellipse 62% 42% at 12% 6%, rgba(139,92,246,.16), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 90% 94%, rgba(59,130,246,.13), transparent 62%),
+    radial-gradient(ellipse 46% 30% at 52% 46%, rgba(236,72,153,.06), transparent 65%),
+    rgba(10,11,20,.97);
+  border:1px solid rgba(167,139,250,.28);border-radius:22px;
   box-shadow:0 40px 100px -20px rgba(0,0,0,.95),0 0 90px -30px rgba(167,139,250,.22)}
+.pwmodal>*{position:relative;z-index:1}
 .pwmodal .mclose{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
   background:rgba(255,255,255,.04);color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.2s;z-index:2}
 .pwmodal .mclose:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ---- звездно поле: 28 звезди в 3 слоя + 12 прашинки, CSS-only ---- */
+.pw-cosmos{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:22px}
+.pw-cosmos i{position:absolute;top:0;left:0;border-radius:50%;background:transparent}
+.pw-stars-a{width:1px;height:1px;
+  box-shadow:38px 64px 0 #fff, 122px 210px 0 rgba(255,255,255,.75), 231px 92px 0 rgba(255,255,255,.55),
+    317px 388px 0 #fff, 74px 470px 0 rgba(238,242,255,.65), 411px 158px 0 rgba(255,255,255,.85),
+    504px 336px 0 rgba(238,242,255,.5), 588px 74px 0 rgba(255,255,255,.7), 168px 610px 0 rgba(255,255,255,.6),
+    452px 556px 0 rgba(238,242,255,.8), 289px 706px 0 rgba(255,255,255,.55), 46px 780px 0 rgba(255,255,255,.7);
+  animation:pwTwinkleA 5s ease-in-out infinite}
+.pw-stars-b{width:2px;height:2px;
+  box-shadow:88px 132px 0 rgba(196,181,253,.9), 268px 42px 0 rgba(191,219,254,.8), 356px 262px 0 rgba(255,255,255,.7),
+    182px 342px 0 rgba(196,181,253,.6), 528px 198px 0 rgba(191,219,254,.85), 604px 430px 0 rgba(255,255,255,.6),
+    102px 542px 0 rgba(196,181,253,.75), 388px 622px 0 rgba(191,219,254,.65), 236px 508px 0 rgba(255,255,255,.8),
+    564px 688px 0 rgba(196,181,253,.7);
+  animation:pwTwinkleB 7s ease-in-out infinite}
+.pw-stars-c{width:1.5px;height:1.5px;
+  box-shadow:152px 88px 0 rgba(255,255,255,.9), 428px 108px 0 rgba(238,242,255,.6), 62px 274px 0 rgba(255,255,255,.75),
+    486px 466px 0 rgba(238,242,255,.85), 336px 468px 0 rgba(255,255,255,.5), 214px 760px 0 rgba(238,242,255,.7);
+  animation:pwTwinkleA 11s ease-in-out infinite}
+.pw-dust{width:1px;height:1px;opacity:.5;
+  box-shadow:58px 148px 0 rgba(196,181,253,.3), 148px 388px 0 rgba(191,219,254,.25), 258px 168px 0 rgba(255,255,255,.2),
+    348px 528px 0 rgba(196,181,253,.28), 438px 288px 0 rgba(191,219,254,.22), 528px 608px 0 rgba(255,255,255,.18),
+    98px 648px 0 rgba(196,181,253,.24), 578px 128px 0 rgba(191,219,254,.26), 308px 328px 0 rgba(255,255,255,.16),
+    198px 568px 0 rgba(196,181,253,.2), 488px 88px 0 rgba(191,219,254,.24), 398px 708px 0 rgba(255,255,255,.2);
+  animation:pwDrift 26s ease-in-out infinite}
+@keyframes pwTwinkleA{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes pwTwinkleB{0%,100%{opacity:.85}45%{opacity:.3}}
+@keyframes pwDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
 .pweyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:8px}
 .pwtitle{font-family:var(--serif);font-size:27px;font-weight:600;margin-bottom:10px}
@@ -33,6 +83,7 @@
 .pwprice-row{display:flex;gap:10px;margin-bottom:20px}
 .pwplan{flex:1;position:relative;text-align:left;padding:14px 16px;border-radius:14px;cursor:pointer;
   background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--white);transition:.2s;font-family:inherit}
+.pwplan:hover{border-color:rgba(167,139,250,.4)}
 .pwplan[aria-pressed="true"]{border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.1)}
 .pwplan-name{font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
 .pwplan-val{font-family:var(--serif);font-size:19px;font-weight:600}
@@ -57,24 +108,95 @@
 .pwtabs{display:flex;gap:6px;margin-bottom:22px;padding:4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
 .pwtab{flex:1;padding:9px;border-radius:9px;border:none;background:none;color:var(--muted);cursor:pointer;
   font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;transition:.2s}
+.pwtab:hover{color:#fff}
 .pwtab[aria-pressed="true"]{background:rgba(167,139,250,.16);color:#fff}
 .pwpane{max-height:64vh;overflow-y:auto;padding-right:6px}
 
-/* ---- ritual pane ---- */
-.pwr-status{font-size:13px;color:var(--neon-blue);letter-spacing:.02em;margin-bottom:4px}
-.pwr-day{font-size:11.5px;color:var(--muted);margin-bottom:10px}
-.pwr-why{font-size:11.5px;color:var(--neon-purple);line-height:1.5;margin-bottom:18px;padding:9px 12px;
+/* ============================================================
+   ПЛАВАЩИ ПАНЕЛИ — glassmorphism + glow + entrance stagger
+   ============================================================ */
+.pw-panel{background:var(--cosmic-panel);border:1px solid var(--cosmic-panel-border);border-radius:16px;
+  padding:16px 18px;margin-bottom:12px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--cosmic-glow);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.pw-panel:hover{transform:translateY(-2px);box-shadow:0 6px 40px -10px rgba(167,139,250,.3);border-color:rgba(167,139,250,.3)}
+.pw-panel-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:10px}
+
+@keyframes cosmicFadeIn{
+  from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.pwpane.pw-anim>*{animation:cosmicFadeIn .6s cubic-bezier(.2,.7,.3,1) both}
+.pwpane.pw-anim>*:nth-child(2){animation-delay:.1s}
+.pwpane.pw-anim>*:nth-child(3){animation-delay:.2s}
+.pwpane.pw-anim>*:nth-child(4){animation-delay:.3s}
+.pwpane.pw-anim>*:nth-child(5){animation-delay:.4s}
+.pwpane.pw-anim>*:nth-child(6){animation-delay:.5s}
+.pwpane.pw-anim>*:nth-child(7){animation-delay:.6s}
+.pwpane.pw-anim>*:nth-child(n+8){animation-delay:.7s}
+
+/* ---- hero: синтезиран наратив ---- */
+.pw-hero{padding:20px 20px 18px;
+  background:linear-gradient(160deg, rgba(167,139,250,.07), rgba(255,255,255,.02) 45%, rgba(59,130,246,.05));
+  border-color:rgba(167,139,250,.24)}
+.pw-hero-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.pw-hero-head{min-width:0}
+.pw-hero-date{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pw-hero-title{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.25}
+.pw-hero-narrative{font-size:14px;line-height:1.65;color:#c8cedf;font-weight:300;margin-bottom:4px}
+.pw-hero-pulse{animation:pwHeroPulse .7s ease}
+@keyframes pwHeroPulse{0%{box-shadow:0 0 0 0 rgba(167,139,250,.35)}100%{box-shadow:0 0 0 14px rgba(167,139,250,0)}}
+
+/* CSS луна с glow; сянката се мести от JS според осветеност/посока */
+.pw-moonviz{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 35% 32%, #f4f1ff, #c9d4f2 55%, #9aa8d8);
+  box-shadow:0 0 24px rgba(196,181,253,.45), inset -4px -4px 10px rgba(15,17,38,.35)}
+.pw-moon-shadow{position:absolute;inset:-2px;border-radius:50%;background:#0a0b16;opacity:.93;
+  transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+
+/* energy bar 1-10: градиент по ниво + мека пулсация */
+.pw-energy{display:flex;align-items:center;gap:10px;margin:12px 0 12px}
+.pw-energy-lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;flex:none}
+.pw-energy-track{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.pw-energy-fill{display:block;height:100%;border-radius:6px;width:0;
+  transition:width .8s cubic-bezier(.2,.7,.3,1);animation:pwEnergyPulse 3.2s ease-in-out infinite}
+.pw-energy-fill.low{background:linear-gradient(90deg,#3b82f6,#8b5cf6)}
+.pw-energy-fill.mid{background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+.pw-energy-fill.high{background:linear-gradient(90deg,#ec4899,#fbbf24)}
+@keyframes pwEnergyPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+.pw-energy-val{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--white);flex:none;min-width:32px;text-align:right}
+
+.pw-badges{display:flex;flex-wrap:wrap;gap:6px}
+.pw-badge{font-size:10px;letter-spacing:.06em;font-weight:600;padding:4px 10px;border-radius:20px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.pw-badge.cycle{border-color:rgba(167,139,250,.4);color:#d6c9ff;background:rgba(167,139,250,.08)}
+.pw-badge.moon{border-color:rgba(147,197,253,.35);color:#bcd8fd;background:rgba(147,197,253,.07)}
+.pw-badge.streak{border-color:rgba(251,191,36,.4);color:#fde68a;background:rgba(251,191,36,.08)}
+
+/* ---- малки карти (луна/цикъл, храна/светлина) ---- */
+.pw-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pw-duo .pw-panel{margin-bottom:0}
+.pw-mini{padding:14px 15px}
+.pw-mini-h{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:8px}
+.pw-mini-big{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:9px}
+.pw-mini-rows{display:flex;flex-direction:column;gap:5px}
+.pw-mini-rows div{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.pw-mini-rows b{color:var(--white);font-weight:600;text-align:right}
+.pw-mini-rows .pwm-hint{display:block;font-size:11px;color:var(--faint);line-height:1.5}
+.pw-mini-p{font-size:12px;color:#c8cedf;line-height:1.55;font-weight:300}
+
+/* ---- ритуал панел ---- */
+.pw-ritual-name{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.pw-ritual-desc{font-size:12.5px;color:#c8cedf;line-height:1.55;font-weight:300;margin-bottom:8px}
+.pw-panel.flash{border-color:rgba(147,197,253,.55)}
+.pwr-why{font-size:11.5px;color:var(--neon-purple);line-height:1.5;margin-bottom:10px;padding:9px 12px;
   background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.18);border-radius:10px;display:none}
 .pwr-why.show{display:block}
-.pwr-capsule{display:grid;gap:10px;margin-bottom:20px}
-.pwr-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;gap:12px}
-.pwr-card .ic{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(147,197,253,.1);border:1px solid rgba(147,197,253,.2);font-size:15px}
-.pwr-card.flash{border-color:rgba(147,197,253,.55)}
-.pwr-card h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
-.pwr-card p{font-size:12.5px;color:#c8cedf;line-height:1.5;font-weight:300}
-.pwr-act{margin-top:9px;background:none;border:none;padding:0;color:var(--neon-blue);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.pwr-act{background:none;border:none;padding:6px 0;color:var(--neon-blue);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.pwr-act:hover{text-decoration:underline}
 
-#pwPlayer{display:none;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:20px}
+#pwPlayer{display:none;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center;margin-top:12px}
 #pwPlayer.open{display:block}
 .pwr-breath{position:relative;width:110px;height:110px;margin:0 auto 8px;display:grid;place-items:center}
 .pwr-breath .ripple{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(147,197,253,.35)}
@@ -86,32 +208,99 @@
 .pwr-breath-label{font-size:11.5px;color:var(--neon-blue);letter-spacing:.14em;text-transform:uppercase;font-weight:600;min-height:16px;margin-bottom:14px}
 .pwr-seg{display:inline-flex;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px;gap:3px}
 .pwr-seg button{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);background:none;border:none;padding:7px 12px;border-radius:7px;cursor:pointer}
+.pwr-seg button:hover{color:#fff}
 .pwr-seg button[aria-pressed="true"]{background:rgba(147,197,253,.16);color:#fff}
 .pwr-mode-note{font-size:11px;color:var(--faint);margin-bottom:16px;min-height:14px}
-.pwr-play{font-family:inherit;font-size:12.5px;font-weight:700;color:#0d0e18;background:var(--white);border:none;border-radius:26px;padding:11px 26px;cursor:pointer}
+.pwr-play{font-family:inherit;font-size:12.5px;font-weight:700;color:#0d0e18;background:var(--white);border:none;border-radius:26px;padding:11px 26px;cursor:pointer;transition:.2s}
+.pwr-play:hover{transform:translateY(-1px)}
 .pwr-play.playing{background:var(--neon-blue)}
 
 .pwr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .pwchip{font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);
-  border:1px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer;transition:.2s}
-.pwchip[aria-pressed="true"]{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.45);color:#fff}
-.pwr-note{font-size:12.5px;color:var(--neon-blue);line-height:1.5;margin:12px 0 18px;min-height:17px;opacity:0;transition:opacity .3s}
+  border:1px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer;transition:.2s;min-height:38px}
+.pwchip:hover{border-color:rgba(167,139,250,.35);color:#e6e9f5}
+.pwchip[aria-pressed="true"]{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.45);color:#fff;
+  box-shadow:0 0 14px -4px rgba(167,139,250,.5)}
+.pwr-note{font-size:12.5px;color:var(--neon-blue);line-height:1.5;margin:10px 0 2px;min-height:17px;opacity:0;transition:opacity .3s}
 .pwr-note.show{opacity:1}
 
-.pwr-care{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18);border-radius:14px;padding:16px}
+/* ---- ден за грижа към себе си (условен панел) ---- */
+.pw-selfcare{display:flex;gap:12px;align-items:flex-start;
+  border-color:rgba(236,72,153,.32);
+  background:linear-gradient(135deg, rgba(236,72,153,.08), rgba(167,139,250,.05));
+  box-shadow:0 0 30px -10px rgba(236,72,153,.22)}
+.pw-selfcare .ic{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.28);font-size:15px}
+.pw-selfcare h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.pw-selfcare p{font-size:12.5px;color:#c8cedf;line-height:1.55;font-weight:300}
+
 .pwr-care h4{font-size:13px;font-weight:700;margin-bottom:8px}
 .pwr-care p{font-size:12px;color:#c8cedf;line-height:1.55;margin-bottom:12px;font-weight:300}
 .pwr-care-btn{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--neon-purple);background:rgba(167,139,250,.1);
-  border:1px solid rgba(167,139,250,.3);border-radius:22px;padding:9px 16px;cursor:pointer}
+  border:1px solid rgba(167,139,250,.3);border-radius:22px;padding:9px 16px;cursor:pointer;transition:.2s}
+.pwr-care-btn:hover{background:rgba(167,139,250,.18)}
 .pwr-care-reveal{display:none;font-size:11.5px;color:#c8cedf;line-height:1.5;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
 .pwr-care-reveal.show{display:block}
 .pwr-care-reveal .tag{color:var(--faint);font-style:italic}
+
+/* ============================================================
+   ОНБОРДИНГ — 3 стъпки, progress dots, slide-in
+   ============================================================ */
+.pwob-dots{display:flex;gap:8px;justify-content:center;margin-bottom:20px}
+.pwob-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:.3s}
+.pwob-dots i.on{background:#a78bfa;box-shadow:0 0 12px rgba(167,139,250,.8)}
+@keyframes pwObSlide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.pwob-step{animation:pwObSlide .45s cubic-bezier(.2,.7,.3,1) both}
+.pwob-lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:16px 0 8px}
+.pwob-input{width:110px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--white);font-family:inherit;font-size:14px;transition:.2s}
+.pwob-input:hover{border-color:rgba(167,139,250,.35)}
+.pwob-input:focus{outline:none;border-color:rgba(167,139,250,.6)}
+.pwob-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pwob-next{margin-top:22px}
+.pwob-skip{display:block;width:100%;margin-top:10px;background:none;border:none;padding:10px;cursor:pointer;
+  color:var(--faint);font-family:inherit;font-size:12px;font-weight:500;transition:.2s}
+.pwob-skip:hover{color:var(--muted)}
+
+.pwob-cal-month{margin-bottom:14px}
+.pwob-cal-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.pwob-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.pwob-day{aspect-ratio:1;min-height:38px;border-radius:8px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:11.5px;background:rgba(255,255,255,.015);color:var(--white);font-family:inherit;transition:.15s}
+.pwob-day:hover:not(:disabled){background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3)}
+.pwob-day.sel{background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.65);color:#e4d7ff;
+  box-shadow:0 0 14px -4px rgba(167,139,250,.6)}
+.pwob-day:disabled{opacity:.22;cursor:default}
+.pwob-day.empty{visibility:hidden}
+.pwbuy:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+.pwob-summary{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.pwob-sum-row{display:flex;gap:10px;font-size:13px;line-height:1.6;color:#c8cedf;font-weight:300;
+  background:rgba(255,255,255,.03);border:1px solid var(--cosmic-panel-border);border-radius:12px;padding:12px 14px}
+.pwob-sum-row .b{color:var(--neon-purple);flex:none}
+.pwob-sum-row .tx{flex:1;min-width:0}
+.pwob-sum-row b{color:#fff;font-weight:600}
+
+/* ============================================================
+   ПЛАВАЩА ТОЧКА на таблото (долен десен ъгъл)
+   ============================================================ */
+.pw-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:9px;
+  max-width:min(78vw,360px);padding:12px 17px;border-radius:30px;cursor:pointer;
+  border:1px solid rgba(167,139,250,.4);background:rgba(13,14,26,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--white);font-family:inherit;font-size:12.5px;font-weight:500;text-align:left;
+  box-shadow:0 8px 30px -8px rgba(167,139,250,.45);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.pw-fab:hover{transform:translateY(-2px);box-shadow:0 12px 38px -8px rgba(167,139,250,.6);border-color:rgba(167,139,250,.65)}
+.pw-fab-star{color:#c4b5fd;flex:none;animation:pwTwinkleA 4s ease-in-out infinite}
+.pw-fab-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---- cycle pane ---- */
 .pwc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .pwc-title{font-family:var(--serif);font-size:18px;font-weight:600}
 .pwc-nav{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--white);
-  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center}
+  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s}
+.pwc-nav:hover:not(:disabled){border-color:rgba(167,139,250,.45)}
 .pwc-nav:disabled{opacity:.3;cursor:default}
 .pwc-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px}
 .pwc-dow span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center;font-weight:600}
@@ -131,7 +320,8 @@
 .pwc-flow .lbl{font-size:11.5px;color:var(--muted);margin-bottom:8px}
 .pwc-flow-row{display:flex;gap:6px;flex-wrap:wrap}
 .pwc-fbtn{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);
-  border:1px solid var(--line);border-radius:16px;padding:6px 12px;cursor:pointer}
+  border:1px solid var(--line);border-radius:16px;padding:8px 13px;cursor:pointer;transition:.2s}
+.pwc-fbtn:hover{border-color:rgba(167,139,250,.4)}
 .pwc-fbtn[aria-pressed="true"]{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.5);color:#fff}
 .pwc-fbtn.clear{margin-left:auto;color:var(--faint)}
 
@@ -173,11 +363,35 @@
 .pwi-acc{border-bottom:1px solid var(--line)}
 .pwi-acc-head{width:100%;text-align:left;background:none;border:none;padding:12px 2px;color:var(--white);
   font-size:12.5px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.pwi-acc-head:hover{color:#fff}
 .pwi-acc-head .car{color:var(--faint);transition:transform .2s;flex:none;margin-left:10px}
 .pwi-acc-head[aria-expanded="true"] .car{transform:rotate(180deg)}
 .pwi-acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
 .pwi-acc-body.open{max-height:240px}
 .pwi-acc-body p{font-size:12px;line-height:1.62;color:#c8cedf;font-weight:300;padding:0 2px 12px}
 
-@media(max-width:560px){.pwmodal{padding:26px 20px 24px}.pwtitle{font-size:22px}.pwprice-row{flex-direction:column}}
+/* ---- достъпност: видим фокус за клавиатура ---- */
+.pwmodal button:focus-visible,.pwcard-btn:focus-visible,.pw-fab:focus-visible,.pwob-input:focus-visible{
+  outline:2px solid rgba(196,181,253,.85);outline-offset:2px}
 
+/* ---- mobile-first: 375px минимум, touch targets ≥44px ---- */
+@media(max-width:560px){
+  .pwmodal{padding:26px 18px 22px}
+  .pwtitle{font-size:22px}
+  .pwprice-row{flex-direction:column}
+  .pw-duo{grid-template-columns:1fr}
+  .pw-duo .pw-panel{margin-bottom:0}
+  .pw-hero-title{font-size:19px}
+  .pwchip{padding:12px 16px;min-height:44px}
+  .pwob-day{min-height:44px}
+  .pwc-fbtn{padding:11px 15px;min-height:44px}
+  .pwtab{padding:12px 6px;min-height:44px}
+  .pw-fab{right:12px;bottom:12px;max-width:82vw}
+}
+
+/* ---- reduced motion: всичко се показва веднага, без движение ---- */
+@media (prefers-reduced-motion:reduce){
+  .pwmodal *,.pwmodal-overlay,.pw-cosmos i,.pw-fab,.pw-fab-star,.pwob-step,.pw-energy-fill{
+    animation:none!important;transition:none!important}
+  .pwpane.pw-anim>*{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}

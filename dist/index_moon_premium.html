@@ -251,12 +251,25 @@ body.ready .infl .fill{width:var(--w)}
    ЛУННА КОТВА — премиум модул (CTA карта, paywall модал, съдържание)
    Демо/прототип: локално отключване, без реално плащане.
    ============================================================ */
+
+/* ---- космически токъни ---- */
+:root{
+  --cosmic-violet:167,139,250;
+  --cosmic-blue:59,130,246;
+  --cosmic-pink:236,72,153;
+  --cosmic-gold:251,191,36;
+  --cosmic-panel:rgba(255,255,255,.03);
+  --cosmic-panel-border:rgba(167,139,250,.14);
+  --cosmic-glow:0 0 30px -10px rgba(167,139,250,.15);
+}
+
 .pwcard{position:relative;overflow:hidden}
 .pwcard-badge{position:absolute;top:14px;right:14px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
   padding:3px 9px;border-radius:20px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35);color:var(--neon-purple);font-weight:600}
 .pwcard h3{display:flex;align-items:center;gap:8px}
 .pwlock{font-size:12px;opacity:.75}
-.pwcard-desc{font-size:12.5px;line-height:1.55;color:var(--muted);margin:8px 0 14px;font-weight:300}
+.pwcard-desc{font-size:12.5px;line-height:1.55;color:var(--muted);margin:8px 0 14px;font-weight:300;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pwcard-btn{width:100%;padding:10px 16px;border-radius:10px;border:1px solid rgba(167,139,250,.35);
   background:rgba(167,139,250,.08);color:var(--white);font-size:12.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:.25s;font-family:inherit}
 .pwcard-btn:hover{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.15)}
@@ -264,12 +277,49 @@ body.ready .infl .fill{width:var(--w)}
 .pwmodal-overlay{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding:20px;
   overflow-y:auto;background:rgba(2,3,8,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .pwmodal-overlay.open{display:flex}
-.pwmodal{max-width:640px;width:100%;padding:36px 34px 32px;position:relative;margin:auto;
-  background:rgba(10,11,20,.97);border:1px solid rgba(167,139,250,.28);border-radius:22px;
+
+/* модалът: nebula фон от 3 radial-gradient слоя + звездно небе в ::before/::after на .pw-cosmos */
+.pwmodal{max-width:640px;width:100%;padding:36px 34px 32px;position:relative;margin:auto;overflow:hidden;
+  background:
+    radial-gradient(ellipse 62% 42% at 12% 6%, rgba(139,92,246,.16), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 90% 94%, rgba(59,130,246,.13), transparent 62%),
+    radial-gradient(ellipse 46% 30% at 52% 46%, rgba(236,72,153,.06), transparent 65%),
+    rgba(10,11,20,.97);
+  border:1px solid rgba(167,139,250,.28);border-radius:22px;
   box-shadow:0 40px 100px -20px rgba(0,0,0,.95),0 0 90px -30px rgba(167,139,250,.22)}
+.pwmodal>*{position:relative;z-index:1}
 .pwmodal .mclose{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
   background:rgba(255,255,255,.04);color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.2s;z-index:2}
 .pwmodal .mclose:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ---- звездно поле: 28 звезди в 3 слоя + 12 прашинки, CSS-only ---- */
+.pw-cosmos{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:22px}
+.pw-cosmos i{position:absolute;top:0;left:0;border-radius:50%;background:transparent}
+.pw-stars-a{width:1px;height:1px;
+  box-shadow:38px 64px 0 #fff, 122px 210px 0 rgba(255,255,255,.75), 231px 92px 0 rgba(255,255,255,.55),
+    317px 388px 0 #fff, 74px 470px 0 rgba(238,242,255,.65), 411px 158px 0 rgba(255,255,255,.85),
+    504px 336px 0 rgba(238,242,255,.5), 588px 74px 0 rgba(255,255,255,.7), 168px 610px 0 rgba(255,255,255,.6),
+    452px 556px 0 rgba(238,242,255,.8), 289px 706px 0 rgba(255,255,255,.55), 46px 780px 0 rgba(255,255,255,.7);
+  animation:pwTwinkleA 5s ease-in-out infinite}
+.pw-stars-b{width:2px;height:2px;
+  box-shadow:88px 132px 0 rgba(196,181,253,.9), 268px 42px 0 rgba(191,219,254,.8), 356px 262px 0 rgba(255,255,255,.7),
+    182px 342px 0 rgba(196,181,253,.6), 528px 198px 0 rgba(191,219,254,.85), 604px 430px 0 rgba(255,255,255,.6),
+    102px 542px 0 rgba(196,181,253,.75), 388px 622px 0 rgba(191,219,254,.65), 236px 508px 0 rgba(255,255,255,.8),
+    564px 688px 0 rgba(196,181,253,.7);
+  animation:pwTwinkleB 7s ease-in-out infinite}
+.pw-stars-c{width:1.5px;height:1.5px;
+  box-shadow:152px 88px 0 rgba(255,255,255,.9), 428px 108px 0 rgba(238,242,255,.6), 62px 274px 0 rgba(255,255,255,.75),
+    486px 466px 0 rgba(238,242,255,.85), 336px 468px 0 rgba(255,255,255,.5), 214px 760px 0 rgba(238,242,255,.7);
+  animation:pwTwinkleA 11s ease-in-out infinite}
+.pw-dust{width:1px;height:1px;opacity:.5;
+  box-shadow:58px 148px 0 rgba(196,181,253,.3), 148px 388px 0 rgba(191,219,254,.25), 258px 168px 0 rgba(255,255,255,.2),
+    348px 528px 0 rgba(196,181,253,.28), 438px 288px 0 rgba(191,219,254,.22), 528px 608px 0 rgba(255,255,255,.18),
+    98px 648px 0 rgba(196,181,253,.24), 578px 128px 0 rgba(191,219,254,.26), 308px 328px 0 rgba(255,255,255,.16),
+    198px 568px 0 rgba(196,181,253,.2), 488px 88px 0 rgba(191,219,254,.24), 398px 708px 0 rgba(255,255,255,.2);
+  animation:pwDrift 26s ease-in-out infinite}
+@keyframes pwTwinkleA{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes pwTwinkleB{0%,100%{opacity:.85}45%{opacity:.3}}
+@keyframes pwDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
 .pweyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:8px}
 .pwtitle{font-family:var(--serif);font-size:27px;font-weight:600;margin-bottom:10px}
@@ -282,6 +332,7 @@ body.ready .infl .fill{width:var(--w)}
 .pwprice-row{display:flex;gap:10px;margin-bottom:20px}
 .pwplan{flex:1;position:relative;text-align:left;padding:14px 16px;border-radius:14px;cursor:pointer;
   background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--white);transition:.2s;font-family:inherit}
+.pwplan:hover{border-color:rgba(167,139,250,.4)}
 .pwplan[aria-pressed="true"]{border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.1)}
 .pwplan-name{font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
 .pwplan-val{font-family:var(--serif);font-size:19px;font-weight:600}
@@ -306,24 +357,95 @@ body.ready .infl .fill{width:var(--w)}
 .pwtabs{display:flex;gap:6px;margin-bottom:22px;padding:4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
 .pwtab{flex:1;padding:9px;border-radius:9px;border:none;background:none;color:var(--muted);cursor:pointer;
   font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;transition:.2s}
+.pwtab:hover{color:#fff}
 .pwtab[aria-pressed="true"]{background:rgba(167,139,250,.16);color:#fff}
 .pwpane{max-height:64vh;overflow-y:auto;padding-right:6px}
 
-/* ---- ritual pane ---- */
-.pwr-status{font-size:13px;color:var(--neon-blue);letter-spacing:.02em;margin-bottom:4px}
-.pwr-day{font-size:11.5px;color:var(--muted);margin-bottom:10px}
-.pwr-why{font-size:11.5px;color:var(--neon-purple);line-height:1.5;margin-bottom:18px;padding:9px 12px;
+/* ============================================================
+   ПЛАВАЩИ ПАНЕЛИ — glassmorphism + glow + entrance stagger
+   ============================================================ */
+.pw-panel{background:var(--cosmic-panel);border:1px solid var(--cosmic-panel-border);border-radius:16px;
+  padding:16px 18px;margin-bottom:12px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--cosmic-glow);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.pw-panel:hover{transform:translateY(-2px);box-shadow:0 6px 40px -10px rgba(167,139,250,.3);border-color:rgba(167,139,250,.3)}
+.pw-panel-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:10px}
+
+@keyframes cosmicFadeIn{
+  from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.pwpane.pw-anim>*{animation:cosmicFadeIn .6s cubic-bezier(.2,.7,.3,1) both}
+.pwpane.pw-anim>*:nth-child(2){animation-delay:.1s}
+.pwpane.pw-anim>*:nth-child(3){animation-delay:.2s}
+.pwpane.pw-anim>*:nth-child(4){animation-delay:.3s}
+.pwpane.pw-anim>*:nth-child(5){animation-delay:.4s}
+.pwpane.pw-anim>*:nth-child(6){animation-delay:.5s}
+.pwpane.pw-anim>*:nth-child(7){animation-delay:.6s}
+.pwpane.pw-anim>*:nth-child(n+8){animation-delay:.7s}
+
+/* ---- hero: синтезиран наратив ---- */
+.pw-hero{padding:20px 20px 18px;
+  background:linear-gradient(160deg, rgba(167,139,250,.07), rgba(255,255,255,.02) 45%, rgba(59,130,246,.05));
+  border-color:rgba(167,139,250,.24)}
+.pw-hero-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.pw-hero-head{min-width:0}
+.pw-hero-date{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pw-hero-title{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.25}
+.pw-hero-narrative{font-size:14px;line-height:1.65;color:#c8cedf;font-weight:300;margin-bottom:4px}
+.pw-hero-pulse{animation:pwHeroPulse .7s ease}
+@keyframes pwHeroPulse{0%{box-shadow:0 0 0 0 rgba(167,139,250,.35)}100%{box-shadow:0 0 0 14px rgba(167,139,250,0)}}
+
+/* CSS луна с glow; сянката се мести от JS според осветеност/посока */
+.pw-moonviz{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 35% 32%, #f4f1ff, #c9d4f2 55%, #9aa8d8);
+  box-shadow:0 0 24px rgba(196,181,253,.45), inset -4px -4px 10px rgba(15,17,38,.35)}
+.pw-moon-shadow{position:absolute;inset:-2px;border-radius:50%;background:#0a0b16;opacity:.93;
+  transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+
+/* energy bar 1-10: градиент по ниво + мека пулсация */
+.pw-energy{display:flex;align-items:center;gap:10px;margin:12px 0 12px}
+.pw-energy-lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;flex:none}
+.pw-energy-track{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.pw-energy-fill{display:block;height:100%;border-radius:6px;width:0;
+  transition:width .8s cubic-bezier(.2,.7,.3,1);animation:pwEnergyPulse 3.2s ease-in-out infinite}
+.pw-energy-fill.low{background:linear-gradient(90deg,#3b82f6,#8b5cf6)}
+.pw-energy-fill.mid{background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+.pw-energy-fill.high{background:linear-gradient(90deg,#ec4899,#fbbf24)}
+@keyframes pwEnergyPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+.pw-energy-val{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--white);flex:none;min-width:32px;text-align:right}
+
+.pw-badges{display:flex;flex-wrap:wrap;gap:6px}
+.pw-badge{font-size:10px;letter-spacing:.06em;font-weight:600;padding:4px 10px;border-radius:20px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.pw-badge.cycle{border-color:rgba(167,139,250,.4);color:#d6c9ff;background:rgba(167,139,250,.08)}
+.pw-badge.moon{border-color:rgba(147,197,253,.35);color:#bcd8fd;background:rgba(147,197,253,.07)}
+.pw-badge.streak{border-color:rgba(251,191,36,.4);color:#fde68a;background:rgba(251,191,36,.08)}
+
+/* ---- малки карти (луна/цикъл, храна/светлина) ---- */
+.pw-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pw-duo .pw-panel{margin-bottom:0}
+.pw-mini{padding:14px 15px}
+.pw-mini-h{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-purple);font-weight:600;margin-bottom:8px}
+.pw-mini-big{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:9px}
+.pw-mini-rows{display:flex;flex-direction:column;gap:5px}
+.pw-mini-rows div{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.pw-mini-rows b{color:var(--white);font-weight:600;text-align:right}
+.pw-mini-rows .pwm-hint{display:block;font-size:11px;color:var(--faint);line-height:1.5}
+.pw-mini-p{font-size:12px;color:#c8cedf;line-height:1.55;font-weight:300}
+
+/* ---- ритуал панел ---- */
+.pw-ritual-name{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.pw-ritual-desc{font-size:12.5px;color:#c8cedf;line-height:1.55;font-weight:300;margin-bottom:8px}
+.pw-panel.flash{border-color:rgba(147,197,253,.55)}
+.pwr-why{font-size:11.5px;color:var(--neon-purple);line-height:1.5;margin-bottom:10px;padding:9px 12px;
   background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.18);border-radius:10px;display:none}
 .pwr-why.show{display:block}
-.pwr-capsule{display:grid;gap:10px;margin-bottom:20px}
-.pwr-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;gap:12px}
-.pwr-card .ic{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(147,197,253,.1);border:1px solid rgba(147,197,253,.2);font-size:15px}
-.pwr-card.flash{border-color:rgba(147,197,253,.55)}
-.pwr-card h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
-.pwr-card p{font-size:12.5px;color:#c8cedf;line-height:1.5;font-weight:300}
-.pwr-act{margin-top:9px;background:none;border:none;padding:0;color:var(--neon-blue);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.pwr-act{background:none;border:none;padding:6px 0;color:var(--neon-blue);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.pwr-act:hover{text-decoration:underline}
 
-#pwPlayer{display:none;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:20px}
+#pwPlayer{display:none;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center;margin-top:12px}
 #pwPlayer.open{display:block}
 .pwr-breath{position:relative;width:110px;height:110px;margin:0 auto 8px;display:grid;place-items:center}
 .pwr-breath .ripple{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(147,197,253,.35)}
@@ -335,32 +457,99 @@ body.ready .infl .fill{width:var(--w)}
 .pwr-breath-label{font-size:11.5px;color:var(--neon-blue);letter-spacing:.14em;text-transform:uppercase;font-weight:600;min-height:16px;margin-bottom:14px}
 .pwr-seg{display:inline-flex;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px;gap:3px}
 .pwr-seg button{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);background:none;border:none;padding:7px 12px;border-radius:7px;cursor:pointer}
+.pwr-seg button:hover{color:#fff}
 .pwr-seg button[aria-pressed="true"]{background:rgba(147,197,253,.16);color:#fff}
 .pwr-mode-note{font-size:11px;color:var(--faint);margin-bottom:16px;min-height:14px}
-.pwr-play{font-family:inherit;font-size:12.5px;font-weight:700;color:#0d0e18;background:var(--white);border:none;border-radius:26px;padding:11px 26px;cursor:pointer}
+.pwr-play{font-family:inherit;font-size:12.5px;font-weight:700;color:#0d0e18;background:var(--white);border:none;border-radius:26px;padding:11px 26px;cursor:pointer;transition:.2s}
+.pwr-play:hover{transform:translateY(-1px)}
 .pwr-play.playing{background:var(--neon-blue)}
 
 .pwr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .pwchip{font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);
-  border:1px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer;transition:.2s}
-.pwchip[aria-pressed="true"]{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.45);color:#fff}
-.pwr-note{font-size:12.5px;color:var(--neon-blue);line-height:1.5;margin:12px 0 18px;min-height:17px;opacity:0;transition:opacity .3s}
+  border:1px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer;transition:.2s;min-height:38px}
+.pwchip:hover{border-color:rgba(167,139,250,.35);color:#e6e9f5}
+.pwchip[aria-pressed="true"]{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.45);color:#fff;
+  box-shadow:0 0 14px -4px rgba(167,139,250,.5)}
+.pwr-note{font-size:12.5px;color:var(--neon-blue);line-height:1.5;margin:10px 0 2px;min-height:17px;opacity:0;transition:opacity .3s}
 .pwr-note.show{opacity:1}
 
-.pwr-care{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18);border-radius:14px;padding:16px}
+/* ---- ден за грижа към себе си (условен панел) ---- */
+.pw-selfcare{display:flex;gap:12px;align-items:flex-start;
+  border-color:rgba(236,72,153,.32);
+  background:linear-gradient(135deg, rgba(236,72,153,.08), rgba(167,139,250,.05));
+  box-shadow:0 0 30px -10px rgba(236,72,153,.22)}
+.pw-selfcare .ic{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.28);font-size:15px}
+.pw-selfcare h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.pw-selfcare p{font-size:12.5px;color:#c8cedf;line-height:1.55;font-weight:300}
+
 .pwr-care h4{font-size:13px;font-weight:700;margin-bottom:8px}
 .pwr-care p{font-size:12px;color:#c8cedf;line-height:1.55;margin-bottom:12px;font-weight:300}
 .pwr-care-btn{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--neon-purple);background:rgba(167,139,250,.1);
-  border:1px solid rgba(167,139,250,.3);border-radius:22px;padding:9px 16px;cursor:pointer}
+  border:1px solid rgba(167,139,250,.3);border-radius:22px;padding:9px 16px;cursor:pointer;transition:.2s}
+.pwr-care-btn:hover{background:rgba(167,139,250,.18)}
 .pwr-care-reveal{display:none;font-size:11.5px;color:#c8cedf;line-height:1.5;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
 .pwr-care-reveal.show{display:block}
 .pwr-care-reveal .tag{color:var(--faint);font-style:italic}
+
+/* ============================================================
+   ОНБОРДИНГ — 3 стъпки, progress dots, slide-in
+   ============================================================ */
+.pwob-dots{display:flex;gap:8px;justify-content:center;margin-bottom:20px}
+.pwob-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:.3s}
+.pwob-dots i.on{background:#a78bfa;box-shadow:0 0 12px rgba(167,139,250,.8)}
+@keyframes pwObSlide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.pwob-step{animation:pwObSlide .45s cubic-bezier(.2,.7,.3,1) both}
+.pwob-lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:16px 0 8px}
+.pwob-input{width:110px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--white);font-family:inherit;font-size:14px;transition:.2s}
+.pwob-input:hover{border-color:rgba(167,139,250,.35)}
+.pwob-input:focus{outline:none;border-color:rgba(167,139,250,.6)}
+.pwob-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pwob-next{margin-top:22px}
+.pwob-skip{display:block;width:100%;margin-top:10px;background:none;border:none;padding:10px;cursor:pointer;
+  color:var(--faint);font-family:inherit;font-size:12px;font-weight:500;transition:.2s}
+.pwob-skip:hover{color:var(--muted)}
+
+.pwob-cal-month{margin-bottom:14px}
+.pwob-cal-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.pwob-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.pwob-day{aspect-ratio:1;min-height:38px;border-radius:8px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:11.5px;background:rgba(255,255,255,.015);color:var(--white);font-family:inherit;transition:.15s}
+.pwob-day:hover:not(:disabled){background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3)}
+.pwob-day.sel{background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.65);color:#e4d7ff;
+  box-shadow:0 0 14px -4px rgba(167,139,250,.6)}
+.pwob-day:disabled{opacity:.22;cursor:default}
+.pwob-day.empty{visibility:hidden}
+.pwbuy:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+.pwob-summary{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.pwob-sum-row{display:flex;gap:10px;font-size:13px;line-height:1.6;color:#c8cedf;font-weight:300;
+  background:rgba(255,255,255,.03);border:1px solid var(--cosmic-panel-border);border-radius:12px;padding:12px 14px}
+.pwob-sum-row .b{color:var(--neon-purple);flex:none}
+.pwob-sum-row .tx{flex:1;min-width:0}
+.pwob-sum-row b{color:#fff;font-weight:600}
+
+/* ============================================================
+   ПЛАВАЩА ТОЧКА на таблото (долен десен ъгъл)
+   ============================================================ */
+.pw-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:9px;
+  max-width:min(78vw,360px);padding:12px 17px;border-radius:30px;cursor:pointer;
+  border:1px solid rgba(167,139,250,.4);background:rgba(13,14,26,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--white);font-family:inherit;font-size:12.5px;font-weight:500;text-align:left;
+  box-shadow:0 8px 30px -8px rgba(167,139,250,.45);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.pw-fab:hover{transform:translateY(-2px);box-shadow:0 12px 38px -8px rgba(167,139,250,.6);border-color:rgba(167,139,250,.65)}
+.pw-fab-star{color:#c4b5fd;flex:none;animation:pwTwinkleA 4s ease-in-out infinite}
+.pw-fab-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---- cycle pane ---- */
 .pwc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .pwc-title{font-family:var(--serif);font-size:18px;font-weight:600}
 .pwc-nav{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--white);
-  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center}
+  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s}
+.pwc-nav:hover:not(:disabled){border-color:rgba(167,139,250,.45)}
 .pwc-nav:disabled{opacity:.3;cursor:default}
 .pwc-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px}
 .pwc-dow span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center;font-weight:600}
@@ -380,7 +569,8 @@ body.ready .infl .fill{width:var(--w)}
 .pwc-flow .lbl{font-size:11.5px;color:var(--muted);margin-bottom:8px}
 .pwc-flow-row{display:flex;gap:6px;flex-wrap:wrap}
 .pwc-fbtn{font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);
-  border:1px solid var(--line);border-radius:16px;padding:6px 12px;cursor:pointer}
+  border:1px solid var(--line);border-radius:16px;padding:8px 13px;cursor:pointer;transition:.2s}
+.pwc-fbtn:hover{border-color:rgba(167,139,250,.4)}
 .pwc-fbtn[aria-pressed="true"]{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.5);color:#fff}
 .pwc-fbtn.clear{margin-left:auto;color:var(--faint)}
 
@@ -422,14 +612,38 @@ body.ready .infl .fill{width:var(--w)}
 .pwi-acc{border-bottom:1px solid var(--line)}
 .pwi-acc-head{width:100%;text-align:left;background:none;border:none;padding:12px 2px;color:var(--white);
   font-size:12.5px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.pwi-acc-head:hover{color:#fff}
 .pwi-acc-head .car{color:var(--faint);transition:transform .2s;flex:none;margin-left:10px}
 .pwi-acc-head[aria-expanded="true"] .car{transform:rotate(180deg)}
 .pwi-acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
 .pwi-acc-body.open{max-height:240px}
 .pwi-acc-body p{font-size:12px;line-height:1.62;color:#c8cedf;font-weight:300;padding:0 2px 12px}
 
-@media(max-width:560px){.pwmodal{padding:26px 20px 24px}.pwtitle{font-size:22px}.pwprice-row{flex-direction:column}}
+/* ---- достъпност: видим фокус за клавиатура ---- */
+.pwmodal button:focus-visible,.pwcard-btn:focus-visible,.pw-fab:focus-visible,.pwob-input:focus-visible{
+  outline:2px solid rgba(196,181,253,.85);outline-offset:2px}
 
+/* ---- mobile-first: 375px минимум, touch targets ≥44px ---- */
+@media(max-width:560px){
+  .pwmodal{padding:26px 18px 22px}
+  .pwtitle{font-size:22px}
+  .pwprice-row{flex-direction:column}
+  .pw-duo{grid-template-columns:1fr}
+  .pw-duo .pw-panel{margin-bottom:0}
+  .pw-hero-title{font-size:19px}
+  .pwchip{padding:12px 16px;min-height:44px}
+  .pwob-day{min-height:44px}
+  .pwc-fbtn{padding:11px 15px;min-height:44px}
+  .pwtab{padding:12px 6px;min-height:44px}
+  .pw-fab{right:12px;bottom:12px;max-width:82vw}
+}
+
+/* ---- reduced motion: всичко се показва веднага, без движение ---- */
+@media (prefers-reduced-motion:reduce){
+  .pwmodal *,.pwmodal-overlay,.pw-cosmos i,.pw-fab,.pw-fab-star,.pwob-step,.pw-energy-fill{
+    animation:none!important;transition:none!important}
+  .pwpane.pw-anim>*{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
 
 </style>
 </head>
@@ -1584,11 +1798,12 @@ animate();
 })();
 </script>
 <!-- ============================================================
-     ЛУННА КОТВА — премиум модал (paywall + съдържание)
+     ЛУННА КОТВА — премиум модал (paywall + онбординг + съдържание)
      Демо/прототип: локално отключване (localStorage), без реално плащане.
      ============================================================ -->
 <div class="pwmodal-overlay" id="pwModal">
   <div class="pwmodal">
+    <div class="pw-cosmos" aria-hidden="true"><i class="pw-stars-a"></i><i class="pw-stars-b"></i><i class="pw-stars-c"></i><i class="pw-dust"></i></div>
     <button class="mclose" id="pwModalClose" aria-label="Затвори">✕</button>
 
     <!-- ЗАКЛЮЧЕНО: витрина -->
@@ -1598,6 +1813,7 @@ animate();
       <p class="pwsub">Дневен ритуал за нервната система и честно проследяване на цикъла — закотвени за истинската Луна на 2026, не за измислена.</p>
 
       <ul class="pwfeatures">
+        <li><span class="b">✦</span> Личен прочит на всеки ден — твоят цикъл, Луната и това как се чувстваш, в един наратив</li>
         <li><span class="b">✦</span> Дневен аудио ритуал (NSDR/дишане) — бинаурален режим за слушалки и изохронен за колонка</li>
         <li><span class="b">✦</span> Календар на цикъла с реалната лунна фаза за всеки ден от 2026</li>
         <li><span class="b">✦</span> Честни прогнози — само когато данните ги позволяват; при нередовен цикъл получаваш лунна котва, не фалшива дата</li>
@@ -1608,7 +1824,7 @@ animate();
       <div class="pwprice-row">
         <button class="pwplan" id="pwPlanMonthly" data-plan="monthly" aria-pressed="true">
           <div class="pwplan-name">Месечен</div>
-          <div class="pwplan-val">9.90 лв<span>/мес</span></div>
+          <div class="pwplan-val">9,90 лв<span>/мес</span></div>
         </button>
         <button class="pwplan" id="pwPlanYearly" data-plan="yearly" aria-pressed="false">
           <div class="pwplan-badge">-34%</div>
@@ -1617,7 +1833,7 @@ animate();
         </button>
       </div>
 
-      <button class="pwbuy" id="pwBuyBtn">Купи — <span id="pwBuyPrice">9.90 лв/мес</span></button>
+      <button class="pwbuy" id="pwBuyBtn">Купи — <span id="pwBuyPrice">9,90 лв/мес</span></button>
       <div class="pwdemo-note">⚠ Демо режим за целите на представянето — симулирано плащане, без реална карта или таксуване.</div>
     </div>
 
@@ -1635,68 +1851,162 @@ animate();
       <button class="pwbuy" id="pwEnterBtn">Влез в модула →</button>
     </div>
 
+    <!-- ОНБОРДИНГ: 3 стъпки, веднъж, всичко по избор -->
+    <div id="pwOnboarding" style="display:none">
+      <div class="pwob-dots" aria-hidden="true"><i id="pwObDot1" class="on"></i><i id="pwObDot2"></i><i id="pwObDot3"></i></div>
+
+      <div class="pwob-step" id="pwObStep1">
+        <div class="pweyebrow">Стъпка 1 от 3</div>
+        <h2 class="pwtitle">Разкажи ни за себе си</h2>
+        <p class="pwsub">Всичко тук е по избор и остава само на това устройство. Помага ни да настроим съветите към теб — не да те съди.</p>
+
+        <label class="pwob-lbl" for="pwObAge">Възраст</label>
+        <input type="number" id="pwObAge" class="pwob-input" min="18" max="55" inputmode="numeric" placeholder="напр. 29" aria-label="Възраст (по избор)">
+
+        <div class="pwob-lbl">Контрацепция</div>
+        <div class="pwob-chips" id="pwObContra" role="group" aria-label="Контрацепция (по избор)">
+          <button type="button" class="pwchip" data-v="none" aria-pressed="false">Не</button>
+          <button type="button" class="pwchip" data-v="pill" aria-pressed="false">Хапче</button>
+          <button type="button" class="pwchip" data-v="ring" aria-pressed="false">Пръстен</button>
+          <button type="button" class="pwchip" data-v="iud" aria-pressed="false">Спирала</button>
+          <button type="button" class="pwchip" data-v="other" aria-pressed="false">Друго</button>
+          <button type="button" class="pwchip" data-v="na" aria-pressed="false">Не казвам</button>
+        </div>
+
+        <div class="pwob-lbl">Съпътстващи състояния</div>
+        <div class="pwob-chips" id="pwObCond" role="group" aria-label="Съпътстващи състояния (по избор, повече от едно)">
+          <button type="button" class="pwchip" data-v="pcos" aria-pressed="false">PCOS</button>
+          <button type="button" class="pwchip" data-v="endo" aria-pressed="false">Ендометриоза</button>
+          <button type="button" class="pwchip" data-v="hypo" aria-pressed="false">Хипотиреоидизъм</button>
+          <button type="button" class="pwchip" data-v="none" aria-pressed="false">Без</button>
+          <button type="button" class="pwchip" data-v="na" aria-pressed="false">Не казвам</button>
+        </div>
+
+        <button class="pwbuy pwob-next" id="pwObNext1">Продължи →</button>
+        <button class="pwob-skip" id="pwObSkip1">Пропусни тази стъпка</button>
+      </div>
+
+      <div class="pwob-step" id="pwObStep2" style="display:none">
+        <div class="pweyebrow">Стъпка 2 от 3</div>
+        <h2 class="pwtitle">Кога започна последната ти менструация?</h2>
+        <p class="pwsub">Избери първия ден — така още от днес виждаш реалната си фаза, не само лунната. Останалите дни можеш да отбележиш после в „Моят цикъл“.</p>
+        <div id="pwObCal"></div>
+        <button class="pwbuy pwob-next" id="pwObNext2" disabled>Продължи →</button>
+        <button class="pwob-skip" id="pwObSkip2">Не знам точно</button>
+      </div>
+
+      <div class="pwob-step" id="pwObStep3" style="display:none">
+        <div class="pweyebrow">Стъпка 3 от 3</div>
+        <h2 class="pwtitle">Всичко е готово</h2>
+        <div class="pwob-summary" id="pwObSummary"></div>
+        <button class="pwbuy" id="pwObEnter">Влез в Лунна котва ✦</button>
+      </div>
+    </div>
+
     <!-- ОТКЛЮЧЕН МОДУЛ -->
     <div id="pwUnlocked" style="display:none">
       <div class="pweyebrow">ЛУНАРА · Лунна котва</div>
       <div class="pwtabs">
-        <button class="pwtab" id="pwTabRitual" data-tab="ritual" aria-pressed="true">Дневен ритуал</button>
+        <button class="pwtab" id="pwTabRitual" data-tab="ritual" aria-pressed="true">Днес</button>
         <button class="pwtab" id="pwTabCycle" data-tab="cycle" aria-pressed="false">Моят цикъл</button>
         <button class="pwtab" id="pwTabInsights" data-tab="insights" aria-pressed="false">Прозрения</button>
       </div>
 
-      <!-- ---- РИТУАЛ ---- -->
+      <!-- ---- ДНЕС ---- -->
       <div id="pwPaneRitual" class="pwpane">
-        <div class="pwr-status" id="pwPhaseName">—</div>
-        <div class="pwr-day" id="pwAnchorDay">—</div>
-        <div class="pwr-why" id="pwWhyNote"></div>
 
-        <div class="pwr-capsule">
-          <div class="pwr-card" id="pwCardNerve">
-            <div class="ic">◐</div>
-            <div>
-              <h4 id="pwRitualName">Нервна система</h4>
-              <p id="pwRitualDesc">Свали кортизола с тих ритуал. Тялото слиза от „бий се или бягай“ към покой.</p>
-              <button class="pwr-act" id="pwOpenPlayer">Пусни дишащия ритуал →</button>
+        <!-- 1. Hero: трисигнален синтез -->
+        <div class="pw-panel pw-hero" id="pwHero">
+          <div class="pw-hero-top">
+            <div class="pw-moonviz" id="pwMoonViz" aria-hidden="true"><i class="pw-moon-shadow" id="pwMoonShadow"></i></div>
+            <div class="pw-hero-head">
+              <div class="pw-hero-date" id="pwHeroDate">—</div>
+              <h3 class="pw-hero-title" id="pwHeroTitle">—</h3>
             </div>
           </div>
-          <div class="pwr-card">
-            <div class="ic">☾</div>
-            <div>
-              <h4>Светлинна хигиена</h4>
-              <p id="pwLightText">—</p>
-            </div>
+          <p class="pw-hero-narrative" id="pwHeroNarrative">—</p>
+          <div class="pw-energy">
+            <span class="pw-energy-lbl">Енергия</span>
+            <div class="pw-energy-track" role="img" aria-label="Очаквано ниво на енергия за деня"><i class="pw-energy-fill" id="pwEnergyFill"></i></div>
+            <span class="pw-energy-val" id="pwEnergyVal">—</span>
           </div>
-          <div class="pwr-card">
-            <div class="ic">✦</div>
-            <div>
-              <h4>Подхранване</h4>
-              <p id="pwFoodText">Добави, не ограничавай — без правила, без числа, без вина.</p>
-            </div>
+          <div class="pw-badges" id="pwHeroBadges"></div>
+        </div>
+
+        <!-- 2 + 3. Лунна и циклична карта -->
+        <div class="pw-duo">
+          <div class="pw-panel pw-mini" id="pwMoonCard">
+            <div class="pw-mini-h">☾ Луната днес</div>
+            <div class="pw-mini-big" id="pwMoonPhaseName">—</div>
+            <div class="pw-mini-rows" id="pwMoonRows"></div>
+          </div>
+          <div class="pw-panel pw-mini" id="pwCycleCard">
+            <div class="pw-mini-h">◌ Твоят цикъл</div>
+            <div class="pw-mini-big" id="pwCycleBig">—</div>
+            <div class="pw-mini-rows" id="pwCycleRows"></div>
           </div>
         </div>
 
-        <div id="pwPlayer">
-          <div class="pwr-breath" id="pwBreath"><div class="ripple"></div><div class="core"></div></div>
-          <div class="pwr-breath-label" id="pwBreathLabel"></div>
-          <div class="pwr-seg" role="group" aria-label="Режим на звука">
-            <button id="pwModeBin" aria-pressed="true">Слушалки</button>
-            <button id="pwModeIso" aria-pressed="false">Колонка</button>
+        <!-- 4. Бърз лог: 10 чипа -->
+        <div class="pw-panel">
+          <div class="pw-panel-h">Как се чувстваш днес?</div>
+          <div class="pwr-chips" id="pwChips">
+            <button class="pwchip" aria-pressed="false">Спокойствие</button>
+            <button class="pwchip" aria-pressed="false">Тревожност</button>
+            <button class="pwchip" aria-pressed="false">Подуване</button>
+            <button class="pwchip" aria-pressed="false">Енергия</button>
+            <button class="pwchip" aria-pressed="false">Крампи</button>
+            <button class="pwchip" aria-pressed="false">Умора</button>
+            <button class="pwchip" aria-pressed="false">Либидо</button>
+            <button class="pwchip" aria-pressed="false">Ниско настроение</button>
+            <button class="pwchip" aria-pressed="false">Лош сън</button>
+            <button class="pwchip" aria-pressed="false">Главоболие</button>
           </div>
-          <div class="pwr-mode-note" id="pwModeNote">Бинаурален режим — работи само със слушалки.</div>
-          <button class="pwr-play" id="pwPlayBtn">Пусни</button>
+          <div class="pwr-note" id="pwLoggerNote"></div>
         </div>
 
-        <div class="pwr-chips" id="pwChips">
-          <button class="pwchip" aria-pressed="false">Спокойствие</button>
-          <button class="pwchip" aria-pressed="false">Тревожност</button>
-          <button class="pwchip" aria-pressed="false">Подуване</button>
-          <button class="pwchip" aria-pressed="false">Енергия</button>
-          <button class="pwchip" aria-pressed="false">Крампи</button>
-          <button class="pwchip" aria-pressed="false">Умора</button>
+        <!-- 5. Ритуал -->
+        <div class="pw-panel" id="pwCardNerve">
+          <div class="pw-panel-h">Ритуал за днес</div>
+          <h4 class="pw-ritual-name" id="pwRitualName">—</h4>
+          <p class="pw-ritual-desc" id="pwRitualDesc">—</p>
+          <div class="pwr-why" id="pwWhyNote"></div>
+          <button class="pwr-act" id="pwOpenPlayer">Пусни дишащия ритуал →</button>
+          <div id="pwPlayer">
+            <div class="pwr-breath" id="pwBreath"><div class="ripple"></div><div class="core"></div></div>
+            <div class="pwr-breath-label" id="pwBreathLabel"></div>
+            <div class="pwr-seg" role="group" aria-label="Режим на звука">
+              <button id="pwModeBin" aria-pressed="true">Слушалки</button>
+              <button id="pwModeIso" aria-pressed="false">Колонка</button>
+            </div>
+            <div class="pwr-mode-note" id="pwModeNote">Бинаурален режим — работи само със слушалки.</div>
+            <button class="pwr-play" id="pwPlayBtn">Пусни</button>
+          </div>
         </div>
-        <div class="pwr-note" id="pwLoggerNote"></div>
 
-        <div class="pwr-care">
+        <!-- 6. Храна + Светлина -->
+        <div class="pw-duo">
+          <div class="pw-panel pw-mini">
+            <div class="pw-mini-h">✦ Подхранване</div>
+            <p class="pw-mini-p" id="pwFoodText">Добави, не ограничавай — без правила, без числа, без вина.</p>
+          </div>
+          <div class="pw-panel pw-mini">
+            <div class="pw-mini-h">☾ Светлина</div>
+            <p class="pw-mini-p" id="pwLightText">—</p>
+          </div>
+        </div>
+
+        <!-- 7. Грижа към себе си (условен, при self_care) -->
+        <div class="pw-panel pw-selfcare" id="pwSelfCare" style="display:none">
+          <span class="ic" aria-hidden="true">☽</span>
+          <div>
+            <h4>Днес е ден за грижа към себе си</h4>
+            <p>Сигналите на деня сочат в една посока — по-малко изисквания, повече мекота. Топла храна, топла вода, ранна вечер. Това е достатъчно.</p>
+          </div>
+        </div>
+
+        <!-- 8. Кога да се видиш с лекар -->
+        <div class="pw-panel pwr-care">
           <h4>Кога да се видиш с лекар</h4>
           <p>Ако нямаш менструация над 3 месеца, или болка и кървене те спират от ежедневието — това заслужава поглед от специалист.</p>
           <button class="pwr-care-btn" id="pwCareBtn">Покажи към кого</button>
@@ -1761,123 +2071,38 @@ animate();
   </div>
 </div>
 
-
+<!-- Плаваща точка на таблото: днешното заглавие, вход с едно докосване -->
+<button class="pw-fab" id="pwFab" style="display:none" aria-label="Отвори Лунна котва">
+  <span class="pw-fab-star" aria-hidden="true">✦</span>
+  <span class="pw-fab-text" id="pwFabText">Днес</span>
+</button>
 
 <!-- ============================================================
      ЛУННА КОТВА — логика на премиум модула
+     Ред на файла (hoisting-безопасен): 1) данни/константи,
+     2) функции, 3) top-level изпълнение (wiring) — САМО в края.
      ============================================================ -->
 <script>
 (function(){
 "use strict";
 
-/* ---------------- ENTITLEMENT (ДЕМО — локално, без сървър) ---------------- */
+/* ================================================================
+   1. ДАННИ И КОНСТАНТИ — всички var дефиниции ПРЕДИ каквото и да е
+   top-level изпълнение (виж KNOWN_ISSUES.md за бъга, който това решава)
+   ================================================================ */
 var LSKEY_UNLOCK="lunara_premium_unlocked", LSKEY_PLAN="lunara_premium_plan";
-function isUnlocked(){ try{ return localStorage.getItem(LSKEY_UNLOCK)==="1"; }catch(e){ return false; } }
-function setUnlocked(plan){ try{ localStorage.setItem(LSKEY_UNLOCK,"1"); localStorage.setItem(LSKEY_PLAN,plan||"monthly"); }catch(e){} }
-
-/* ---------------- ЛОГ ЗА ПРОЗРЕНИЯ (симптоми + употреба на ритуала) ---------------- */
 var LSKEY_SYMPTOM_LOG="lunara_symptom_log", LSKEY_RITUAL_LOG="lunara_ritual_log";
-function pwToday(){ var d=new Date(); function p(n){ return n<10?"0"+n:""+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
-function pwSafeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]"); }catch(e){ return []; } }
-function pwSafeSet(k,arr){ try{ localStorage.setItem(k, JSON.stringify(arr)); }catch(e){} }
-function pwLogSymptom(label){
-  var d=pwToday(); var log=pwSafeGet(LSKEY_SYMPTOM_LOG);
-  var already=false; for(var i=0;i<log.length;i++){ if(log[i].date===d && log[i].symptom===label){ already=true; break; } }
-  if(!already){ log.push({date:d, symptom:label}); pwSafeSet(LSKEY_SYMPTOM_LOG, log); }
-}
-function pwLogRitual(){
-  var d=pwToday(); var log=pwSafeGet(LSKEY_RITUAL_LOG);
-  var already=false; for(var i=0;i<log.length;i++){ if(log[i].date===d){ already=true; break; } }
-  if(!already){ log.push({date:d}); pwSafeSet(LSKEY_RITUAL_LOG, log); }
-}
+var LSKEY_VISITS="lunara_visit_log";
+var LSKEY_OB_PROFILE="lunara_onboarding_profile", LSKEY_OB_DONE="lunara_onboarding_done";
+var LSKEY_PERIODS="lunara_cycle_periods";
 
-/* ---------------- МОДАЛ ---------------- */
-function pwOpen(){
-  var m=document.getElementById('pwModal'); if(!m) return;
-  m.classList.add('open');
-  refreshPwState();
-}
-function pwClose(){
-  var m=document.getElementById('pwModal'); if(m) m.classList.remove('open');
-}
-function refreshPwState(){
-  var locked=document.getElementById('pwLocked');
-  var processing=document.getElementById('pwProcessing');
-  var success=document.getElementById('pwSuccess');
-  var unlockedView=document.getElementById('pwUnlocked');
-  var cardLock=document.getElementById('pwCardLock');
-  var cardBtn=document.getElementById('pwCardBtn');
-  if(isUnlocked()){
-    locked.style.display='none'; processing.style.display='none'; success.style.display='none';
-    unlockedView.style.display='block';
-    if(cardLock) cardLock.textContent='✓';
-    if(cardBtn) cardBtn.textContent='Отвори →';
-    initRitual(); initCycle();
-  } else {
-    locked.style.display='block'; processing.style.display='none'; success.style.display='none';
-    unlockedView.style.display='none';
-    if(cardLock) cardLock.textContent='🔒';
-    if(cardBtn) cardBtn.textContent='Разгледай →';
-  }
-}
-
-/* ---------------- ИЗБОР НА ПЛАН ---------------- */
 var selectedPlan="monthly";
-var PLAN_LABEL={ monthly:"9.90 лв/мес", yearly:"79 лв/год" };
-function selectPlan(p){
-  selectedPlan=p;
-  var mb=document.getElementById('pwPlanMonthly'), yb=document.getElementById('pwPlanYearly');
-  mb.setAttribute('aria-pressed', p==="monthly"); yb.setAttribute('aria-pressed', p==="yearly");
-  document.getElementById('pwBuyPrice').textContent=PLAN_LABEL[p];
-}
+var PLAN_LABEL={ monthly:"9,90 лв/мес", yearly:"79 лв/год" };
 
-/* ---------------- ФАЛШИВ CHECKOUT (демо) ---------------- */
-function startCheckout(){
-  document.getElementById('pwLocked').style.display='none';
-  document.getElementById('pwProcessing').style.display='block';
-  setTimeout(function(){
-    setUnlocked(selectedPlan);
-    document.getElementById('pwProcessing').style.display='none';
-    document.getElementById('pwSuccess').style.display='block';
-  }, 1400);
-}
-function enterModule(){
-  document.getElementById('pwSuccess').style.display='none';
-  refreshPwState();
-}
+var BG_MONTHS=["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+var BG_MONTHS_GEN=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
+var BG_WEEKDAYS=["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
 
-/* ---------------- ТАБОВЕ ---------------- */
-function switchTab(tab){
-  document.getElementById('pwTabRitual').setAttribute('aria-pressed', tab==='ritual');
-  document.getElementById('pwTabCycle').setAttribute('aria-pressed', tab==='cycle');
-  document.getElementById('pwTabInsights').setAttribute('aria-pressed', tab==='insights');
-  document.getElementById('pwPaneRitual').style.display = tab==='ritual' ? 'block':'none';
-  document.getElementById('pwPaneCycle').style.display = tab==='cycle' ? 'block':'none';
-  document.getElementById('pwPaneInsights').style.display = tab==='insights' ? 'block':'none';
-  if(tab==='insights') renderInsights();
-}
-
-/* ---------------- СВЪРЗВАНЕ НА СТАТИЧНИТЕ БУТОНИ ---------------- */
-function wire(id,evt,fn){ var el=document.getElementById(id); if(el) el.addEventListener(evt,fn); }
-wire('pwCardBtn','click',pwOpen);
-wire('pwModalClose','click',pwClose);
-(function(){ var o=document.getElementById('pwModal'); if(o) o.addEventListener('click', function(e){ if(e.target===o) pwClose(); }); })();
-wire('pwPlanMonthly','click', function(){ selectPlan('monthly'); });
-wire('pwPlanYearly','click', function(){ selectPlan('yearly'); });
-wire('pwBuyBtn','click',startCheckout);
-wire('pwEnterBtn','click',enterModule);
-wire('pwTabRitual','click', function(){ switchTab('ritual'); });
-wire('pwTabCycle','click', function(){ switchTab('cycle'); });
-wire('pwTabInsights','click', function(){ switchTab('insights'); });
-refreshPwState();
-
-/* ================================================================
-   РИТУАЛ — дневна котва (реален Web Audio, бинаурален/изохронен)
-   ================================================================ */
-/* ================================================================
-   ДВИГАТЕЛ ЗА ПЕРСОНАЛИЗАЦИЯ — реална фаза (ако има данни) → лунна котва (ако няма),
-   пренастроен по логнати симптоми от последните дни. Прозрачен, не скрит.
-   ================================================================ */
 var RITUAL_LIBRARY = {
   rest:  [ {name:"Йога Нидра за сън", desc:"Тих NSDR ритуал за дълбока почивка на нервната система.", carrier:174, beat:4},
            {name:"Соматично отпускане", desc:"Бавно сканиране на тялото, дъх по дъх, за да пуснеш напрежението.", carrier:136, beat:5} ],
@@ -1895,12 +2120,177 @@ var FOOD_LIBRARY = {
   ground:["сусамов тахан", "слънчогледови семки", "тъмен шоколад с високо съдържание на какао"]
 };
 var PURPOSE_LABEL = { rest:"Почивка", build:"Изграждане", peak:"Пик", ground:"Заземяване" };
+var PURPOSE_TO_CYCLE = { rest:"menstrual", build:"follicular", peak:"ovulatory", ground:"luteal" };
+var CYCLE_BADGE = { menstrual:"Менструална фаза", follicular:"Фоликуларна фаза", ovulatory:"Овулаторна фаза", luteal:"Лутеална фаза", unknown:"Лунна котва" };
+
+/* чип → вътрешен сигнал за синтеза */
+var SYMPTOM_SIGNAL = {
+  "Спокойствие":"calm", "Тревожност":"anxious", "Подуване":"bloating",
+  "Енергия":"energized", "Крампи":"pain", "Умора":"tired",
+  "Либидо":"libido", "Ниско настроение":"low_mood", "Лош сън":"poor_sleep", "Главоболие":"headache"
+};
+/* кой сигнал "печели", когато днес са отбелязани няколко — грижовните първи */
+var SIGNAL_PRIORITY = ["pain","anxious","poor_sleep","headache","low_mood","tired","bloating","libido","energized","calm"];
+/* симптоми, които в последните дни пренастройват ритуала към заземяване */
+var BIAS_SYMPTOMS = ["Тревожност","Крампи","Умора","Лош сън","Ниско настроение","Главоболие"];
+
+/* образователни отговори при отбелязан чип — без диагнози, без предписания */
+var CHIP_NOTES = {
+  "Тревожност":"Подбрах ти по-дълъг успокояващ ритуал — нервната система е приоритет днес.",
+  "Крампи":"Топлина, бавно дишане и магнезий-богата храна може да отпуснат спазъма.",
+  "Подуване":"Нежно движение и вода помагат повече от ограничения.",
+  "Умора":"Това е сигнал за почивка, не за повече. Дай си тих ден.",
+  "Енергия":"Хубаво. Насочи я към нещо, което те храни — без да се пресилваш.",
+  "Спокойствие":"Задръж това усещане. То е целта на котвата.",
+  "Либидо":"Напълно нормален сигнал — при много жени желанието се покачва около средата на цикъла.",
+  "Ниско настроение":"Нежно с теб днес. Ако това се повтаря в определени дни, „Прозрения“ ще покаже модела.",
+  "Лош сън":"Сънят и цикълът са свързани — тъмна, хладна стая довечера може да помогне.",
+  "Главоболие":"Отбелязано. Ако се връща в определени дни от цикъла, това е ценна информация и за лекар."
+};
+
+/* ================================================================
+   БИБЛИОТЕКА ЗА ТРИСИГНАЛЕН СИНТЕЗ — 51 шаблона на български.
+   c: цикличен сигнал (menstrual/follicular/ovulatory/luteal/unknown/any)
+   m: лунен сигнал (new/waxing/full/waning/any)
+   p: личен сигнал (от днешните чипове, виж SYMPTOM_SIGNAL; neutral/any)
+   t: заглавие · n: наратив · e: енергия 1-10 · sc: ден за грижа към себе си
+   Избор: най-конкретният шаблон печели (цикъл > луна > лично),
+   при равенство — детерминиран избор по дата (pwPickByDate).
+   ================================================================ */
+var SYNTH_TEMPLATES = [
+/* --- менструална фаза --- */
+{c:"menstrual",m:"full",p:"anxious",t:"Ярка Луна, уморено тяло",n:"Пълнолунието може да усилва емоциите, а с менструация на върха това е двойна доза. Не се чуди защо днес всичко те дразни — хормоните и светлината работят заедно. Топла вана и тъмна стая са най-добрият ти отговор.",e:3,sc:true},
+{c:"menstrual",m:"full",p:"any",t:"Пълна Луна, тих цикъл",n:"Небето свети с пълна сила, а тялото ти е в най-тихата си фаза. Този контраст не е конфликт — остави Луната да свети вместо теб. Днес е достатъчно просто да си.",e:3,sc:true},
+{c:"menstrual",m:"new",p:"any",t:"Двойно новолуние",n:"Новолуние и менструация едновременно — двата ритъма са в най-тъмната си точка заедно. Векове наред това е било време за прибиране навътре. Позволи си го без угризения.",e:2,sc:true},
+{c:"menstrual",m:"new",p:"tired",t:"Разрешение за почивка",n:"Тъмна Луна, първи дни на цикъла и умора — тялото ти казва едно и също по три начина. Днес почивката не е мързел, а най-смисленото нещо, което можеш да направиш. Утре започва нов кръг.",e:1,sc:true},
+{c:"menstrual",m:"any",p:"pain",t:"Топлина преди всичко",n:"Крампите са мускулна работа — матката буквално тренира. Топлина върху корема, бавно дълбоко дишане и магнезий-богата храна може да отпуснат спазъма. Болка, която те спира от ежедневието, е тема за лекар, не за търпение.",e:2,sc:true},
+{c:"menstrual",m:"any",p:"tired",t:"Най-ниската точка е и начало",n:"В първите дни на цикъла и естрогенът, и прогестеронът са на дъното — затова енергията ти е най-ниска сега. Оттук нататък кривата тръгва само нагоре. Днес — минимална програма.",e:2,sc:true},
+{c:"menstrual",m:"waning",p:"any",t:"Освобождаване на два ритъма",n:"Намаляващата Луна и менструацията говорят на един език — пускане, освобождаване, край на цикъл. Добър ден да приключиш нещо малко и да не започваш нищо голямо.",e:3,sc:true},
+{c:"menstrual",m:"waxing",p:"any",t:"Тялото почива, Луната расте",n:"Луната вече набира светлина, докато тялото ти още е в тихата си фаза. Няма нужда да я гониш — след ден-два и твоята енергия ще тръгне след нея. Днес само леко движение и топла храна.",e:3,sc:true},
+{c:"menstrual",m:"any",p:"anxious",t:"Нежност към нервната система",n:"Менструация плюс тревожност е тежка комбинация с просто обяснение — спадът на хормоните прави нервната система по-чувствителна. Дълго издишване, топлина и по-малко екрани довечера.",e:2,sc:true},
+{c:"menstrual",m:"any",p:"any",t:"Тиха фаза",n:"Тялото ти е в менструалната си фаза — най-тихата точка от вътрешния ти ритъм. Каквото и да носи денят, дай си правото на по-бавно темпо. Това не е слабост, а биология.",e:3,sc:true},
+/* --- фоликуларна фаза --- */
+{c:"follicular",m:"waxing",p:"any",t:"Двоен възход",n:"Естрогенът ти се покачва и Луната расте заедно с него — рядко подреждане на двата ритъма. Това е най-добрият прозорец за започване на нови неща. Използвай го за онова, което отлагаш.",e:7,sc:false},
+{c:"follicular",m:"waxing",p:"energized",t:"Вятър в платната",n:"Фоликуларна фаза, растяща Луна и усещане за енергия — всичко сочи в една посока. Днес е ден за смели стъпки. Само не забравяй да ядеш и да спиш — възходът също иска гориво.",e:9,sc:false},
+{c:"follicular",m:"new",p:"any",t:"Ново начало на светло",n:"Тялото ти вече набира скорост, а Луната тъкмо започва новия си кръг. Добър момент да си запишеш едно намерение за следващите две седмици — докато и двата ритъма растат.",e:6,sc:false},
+{c:"follicular",m:"full",p:"any",t:"Светлина отвън, светлина отвътре",n:"Пълнолунието осветява всичко, а твоята енергия и без това се покачва. Внимавай само с преувеличаването — ярките дни изкушават да обещаеш повече, отколкото искаш. Избери едно важно нещо.",e:8,sc:false},
+{c:"follicular",m:"full",p:"poor_sleep",t:"Будна под ярката Луна",n:"Някои изследвания засичат по-кратък сън около пълнолуние — а възходящата ти фаза също държи ума буден. Довечера: без екрани час преди лягане и по-хладна стая. Светлината навън не бива да е светлина вътре.",e:5,sc:false},
+{c:"follicular",m:"any",p:"energized",t:"Строителен сезон",n:"Фоликуларната фаза е сезонът на строене — тялото буквално гради нова обвивка на яйцеклетката, а умът е по-възприемчив за ново. Учи, планирай, движи се. Днес всичко влиза по-лесно.",e:8,sc:false},
+{c:"follicular",m:"any",p:"anxious",t:"Енергия с тревожен ръб",n:"Възходящата фаза дава енергия, но понякога тя излиза като напрежение. Разликата между вълнение и тревожност често е само в дъха — пет бавни издишвания и виж кое от двете е.",e:5,sc:false},
+{c:"follicular",m:"waning",p:"any",t:"Твоят ритъм води",n:"Луната намалява, но твоят вътрешен сезон е възходящ — днес тялото ти има предимство пред небето. Използвай енергията си, а вечерта вземи от Луната урока ѝ: приключвай деня по-рано.",e:7,sc:false},
+{c:"follicular",m:"any",p:"any",t:"Възходяща фаза",n:"Естрогенът се покачва ден след ден и с него — фокусът, настроението, желанието за хора. Това е фазата, в която започването е най-лесно. Какво чака да бъде започнато?",e:7,sc:false},
+/* --- овулаторна фаза --- */
+{c:"ovulatory",m:"full",p:"any",t:"Двоен пик",n:"Овулаторни дни под пълна Луна — двата ритъма едновременно в най-високата си точка. Енергията, увереността и нуждата от хора днес са на максимум. Похарчи ги на светло.",e:10,sc:false},
+{c:"ovulatory",m:"full",p:"energized",t:"Върхът на вълната",n:"Това е най-високата точка, която двата ти ритъма могат да достигнат заедно. Ползвай я за най-трудния разговор, най-смелата стъпка, най-голямото нещо от списъка. Утрешното ти аз ще благодари.",e:10,sc:false},
+{c:"ovulatory",m:"new",p:"any",t:"Тих връх",n:"Тялото ти е на върха си, а небето е тъмно — целият блясък днес е твой. Овулаторните дни носят естествена увереност и по-лесни думи. Използвай ги, дори без публика.",e:8,sc:false},
+{c:"ovulatory",m:"waxing",p:"any",t:"Пик на фокуса",n:"Овулаторната фаза е кратка — само няколко дни, в които комуникацията и увереността са в пика си. Насрочи важните разговори за днес-утре, а рутинните задачи остави за после.",e:9,sc:false},
+{c:"ovulatory",m:"any",p:"libido",t:"Тялото знае календара",n:"Покачено желание около средата на цикъла е биологията в най-чист вид — либидото естествено следва овулаторния прозорец. Нищо за коригиране, всичко е наред с теб.",e:9,sc:false},
+{c:"ovulatory",m:"any",p:"headache",t:"Пик с облак",n:"Дори във върховата фаза тялото може да протестира — при някои жени рязката хормонална промяна около овулация носи главоболие. Вода, храна навреме и по-малко екрани. Ако се повтаря, дневникът ти ще го покаже.",e:5,sc:true},
+{c:"ovulatory",m:"waning",p:"any",t:"Твоят връх, нейният отлив",n:"Луната се прибира, но твоят цикъл е в най-социалната си точка. Довери се на тялото — днес е ден за хора, думи и видимост. Небето ще те настигне.",e:8,sc:false},
+{c:"ovulatory",m:"any",p:"any",t:"Отворен прозорец",n:"Овулаторните дни са най-краткият сезон на цикъла — прозорец от енергия, увереност и лекота в думите. Не е нужно да правиш всичко. Само не пропускай прозореца за важното.",e:9,sc:false},
+/* --- лутеална фаза --- */
+{c:"luteal",m:"waning",p:"any",t:"Двойно прибиране",n:"И Луната, и цикълът ти са във фаза на прибиране — енергията се връща навътре. Това е сезонът на довършването: приключвай, подреждай, казвай „не“. Започването остави за след няколко дни.",e:5,sc:false},
+{c:"luteal",m:"waning",p:"low_mood",t:"Тежест, която има име",n:"Спадът на естрогена в късната лутеална фаза влияе на серотонина — по-тъмното настроение днес има биохимия зад себе си, не е твой провал. Светлина сутрин, движение и топла храна помагат повече, отколкото звучат.",e:3,sc:true},
+{c:"luteal",m:"full",p:"any",t:"Ярка Луна, вътрешен сезон",n:"Пълнолунието кани навън, но лутеалната ти фаза дърпа навътре. Не е нужно да избираш страна — кратка разходка под ярката Луна, после ранно прибиране. И двата ритъма ще са доволни.",e:5,sc:false},
+{c:"luteal",m:"full",p:"poor_sleep",t:"Светло небе, лек сън",n:"След овулация телесната температура се покачва с около половин градус, а пълнолунието при някои хора допълнително изтънява съня. Хладна стая, плътни завеси и без кофеин следобед — довечера си го върни.",e:4,sc:true},
+{c:"luteal",m:"new",p:"any",t:"Подготовка на тъмно",n:"Новолунието и късният ти цикъл се движат към една и съща точка — нов старт след няколко дни. Днес е добре да разчистиш място за него: по-малко задачи, повече сън.",e:4,sc:false},
+{c:"luteal",m:"any",p:"bloating",t:"Задръж водата, пусни вината",n:"Подуването в тази фаза е задържане на вода под влияние на прогестерона — толкова обичайно, че си има място в учебниците. Повече вода (да, наистина), нежно движение и по-малко сол. Тялото ти не е счупено.",e:4,sc:true},
+{c:"luteal",m:"any",p:"anxious",t:"По-тънка кожа",n:"В лутеалната фаза нервната система е по-чувствителна на стрес — същото натоварване се усеща по-тежко. Не планирай повече, планирай по-малко. Дългото издишване е най-бързият бутон за успокояване.",e:4,sc:true},
+{c:"luteal",m:"any",p:"low_mood",t:"Сезонът преди дъжда",n:"Дните преди менструация могат да носят по-тъмно настроение — хормоналният спад е реален и измерим. Отбелязвай го: ако се повтаря всеки цикъл, в „Прозрения“ ще видиш модела си черно на бяло. А това е сила.",e:3,sc:true},
+{c:"luteal",m:"waxing",p:"any",t:"Различни посоки",n:"Луната расте, а твоят цикъл се прибира — днес небето и тялото ти не са в крак. Води се по тялото: то е по-близо. По-кратък списък, по-ранна вечер, по-топла храна.",e:4,sc:false},
+{c:"luteal",m:"any",p:"any",t:"Сезон на прибиране",n:"Лутеалната фаза е есента на цикъла — енергията бавно се прибира, за да започне всичко отначало. Довършвай вместо да започваш, подреждай вместо да трупаш. Тялото ти строи основа за следващия кръг.",e:5,sc:false},
+/* --- лунна котва (цикълът още не е опознат) --- */
+{c:"unknown",m:"new",p:"any",t:"Новолуние — нулева точка",n:"Тъмната Луна е естествената нулева точка на месеца — векове наред е била сигнал за прибиране и ново намерение. Докато опознаваме цикъла ти, тя е твоята котва: днес е ден за тишина и начало.",e:3,sc:true},
+{c:"unknown",m:"new",p:"tired",t:"Тъмно небе, тихо тяло",n:"Умора на новолуние — небето също е на нула. Дай си кратка вечер и дълъг сън. Лунният кръг започва отначало от утре, твоята енергия също.",e:2,sc:true},
+{c:"unknown",m:"waxing",p:"any",t:"Растяща светлина",n:"Луната набира светлина всяка вечер — от тънък сърп до пълен кръг за около две седмици. Растящата половина на месеца е добро време да наддаваш и ти: по една малка стъпка на ден към нещо, което искаш.",e:6,sc:false},
+{c:"unknown",m:"waxing",p:"energized",t:"В крак с Луната",n:"Енергията ти се покачва заедно с лунната светлина — добро съвпадение. Използвай деня за движение напред, но остави нещо и за утре: растящата Луна има още път.",e:8,sc:false},
+{c:"unknown",m:"full",p:"any",t:"Пълнолуние — най-ярката нощ",n:"Тази вечер Луната изгрява срещу залязващото Слънце и свети цяла нощ — най-светлата точка на месеца. Ако усещаш повече напрежение или по-лек сън, не си само ти. Ярките нощи са за наблюдение, не за решения.",e:7,sc:false},
+{c:"unknown",m:"full",p:"anxious",t:"Много светлина, много шум",n:"Пълнолунието усилва всичко — включително тревожните мисли. Приеми го като фон, не като истина за деня ти. Дълго издишване, разходка и тъмна спалня довечера.",e:4,sc:true},
+{c:"unknown",m:"full",p:"poor_sleep",t:"Сън на пълна Луна",n:"Швейцарско изследване засича средно с около 20 минути по-кратък сън в нощите около пълнолуние — дори при закрити завеси. Ако тази нощ е била такава, днес карай на по-ниска предавка и си легни по-рано.",e:4,sc:true},
+{c:"unknown",m:"waning",p:"any",t:"Отливът на месеца",n:"След пълнолунието Луната всяка вечер изгрява по-късно и се смалява — месецът се прибира. Това е естественото време за довършване и разтоварване. Какво можеш да пуснеш днес?",e:5,sc:false},
+{c:"unknown",m:"waning",p:"low_mood",t:"И небето се смалява",n:"По-тъмни дни от лунния месец, по-тъмно настроение — понякога съвпадат. Малките неща държат: светлина сутрин, топла храна, един човек, с когото да поговориш. А намаляващата Луна винаги стига до ново начало.",e:3,sc:true},
+{c:"unknown",m:"any",p:"any",t:"Лунна котва",n:"Още нямаме достатъчно данни за твоя цикъл, затова днес те води Луната — постоянен ритъм от 29,5 дни, който не зависи от нищо. Отбелязвай как се чувстваш и след време котвата ще стане лично твоя.",e:5,sc:false},
+/* --- личен сигнал, независимо от фазата --- */
+{c:"any",m:"any",p:"headache",t:"Ден с главоболие",n:"Отбележи го и не се насилвай. Вода, редовна храна и почивка от екрана са първата помощ. Ако главоболието се връща в определени дни от цикъла, дневникът ти ще хване модела — точно такива наблюдения са ценни и за лекар.",e:3,sc:true},
+{c:"any",m:"any",p:"libido",t:"Сигнал от тялото",n:"Желанието е също толкова валиден сигнал, колкото енергията или умората — и също се движи по вътрешен ритъм. Отбелязвай го без цензура: след време ще видиш собствения си модел.",e:7,sc:false},
+{c:"any",m:"any",p:"calm",t:"Спокойствието е умение",n:"Отбеляза спокойствие — задръж за момент и забележи как точно се усеща то в тялото. Нервната система запомня състоянията, които получават внимание. Това е и целта на цялата котва.",e:6,sc:false},
+{c:"any",m:"any",p:"pain",t:"Болката е информация",n:"Болка, отбелязана навреме, е информация — за теб и за лекаря ти, ако потрябва. Топлина, покой и нежност днес. Болка, която пречи на ежедневието всеки месец, не е нещо за мълчаливо търпене.",e:3,sc:true}
+];
+
+/* последният синтезиран резултат — ползва се от плаващата точка и чиповете */
+var lastSynth=null;
+
+/* ================================================================
+   2. ПОМОЩНИ ФУНКЦИИ
+   ================================================================ */
+function isUnlocked(){ try{ return localStorage.getItem(LSKEY_UNLOCK)==="1"; }catch(e){ return false; } }
+function setUnlocked(plan){ try{ localStorage.setItem(LSKEY_UNLOCK,"1"); localStorage.setItem(LSKEY_PLAN,plan||"monthly"); }catch(e){} }
+function onboardingDone(){ try{ return localStorage.getItem(LSKEY_OB_DONE)==="1"; }catch(e){ return true; } }
+function setOnboardingDone(){ try{ localStorage.setItem(LSKEY_OB_DONE,"1"); }catch(e){} }
+
+function pwToday(){ var d=new Date(); function p(n){ return n<10?"0"+n:""+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function pwSafeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]"); }catch(e){ return []; } }
+function pwSafeSet(k,arr){ try{ localStorage.setItem(k, JSON.stringify(arr)); }catch(e){} }
+function pwLoadPeriodsRaw(){ try{ return JSON.parse(localStorage.getItem(LSKEY_PERIODS)||"{}"); }catch(e){ return {}; } }
+function pwSavePeriodsRaw(o){ try{ localStorage.setItem(LSKEY_PERIODS, JSON.stringify(o)); }catch(e){} }
+
+function pwLogSymptom(label){
+  var d=pwToday(); var log=pwSafeGet(LSKEY_SYMPTOM_LOG);
+  var already=false; for(var i=0;i<log.length;i++){ if(log[i].date===d && log[i].symptom===label){ already=true; break; } }
+  if(!already){ log.push({date:d, symptom:label}); pwSafeSet(LSKEY_SYMPTOM_LOG, log); }
+}
+function pwLogRitual(){
+  var d=pwToday(); var log=pwSafeGet(LSKEY_RITUAL_LOG);
+  var already=false; for(var i=0;i<log.length;i++){ if(log[i].date===d){ already=true; break; } }
+  if(!already){ log.push({date:d}); pwSafeSet(LSKEY_RITUAL_LOG, log); }
+}
+function pwSymptomsToday(){
+  var d=pwToday(), log=pwSafeGet(LSKEY_SYMPTOM_LOG), out=[];
+  for(var i=0;i<log.length;i++){ if(log[i].date===d) out.push(log[i].symptom); }
+  return out;
+}
+
+/* ---- streak (3/7/30 дни поред) ---- */
+function pwRecordVisit(){
+  var d=pwToday(); var log=pwSafeGet(LSKEY_VISITS);
+  var already=false; for(var i=0;i<log.length;i++){ if(log[i].date===d){ already=true; break; } }
+  if(!already){ log.push({date:d}); pwSafeSet(LSKEY_VISITS, log); }
+}
+function pwComputeStreak(){
+  var log=pwSafeGet(LSKEY_VISITS), seen={};
+  for(var i=0;i<log.length;i++) seen[log[i].date]=true;
+  var n=0, dt=new Date();
+  function keyOf(d){ function p(x){return x<10?"0"+x:""+x;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+  while(seen[keyOf(dt)]){ n++; dt.setDate(dt.getDate()-1); }
+  return n;
+}
+function pwStreakBadge(n){
+  if(n>=30) return "Лунен ритъм · "+n+" дни ✦";
+  if(n>=7) return "Цяла седмица! · "+n+" дни ✦";
+  if(n>=3) return n+" дни поред ✦";
+  return null;
+}
+
+/* ---- дати на започнали цикли от lunara_cycle_periods ---- */
+function pwPeriodStarts(){
+  var periods=pwLoadPeriodsRaw();
+  function pad(n){ return n<10?"0"+n:""+n; }
+  function fromKey(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function toKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function addDays(s,n){ var d=fromKey(s); d.setDate(d.getDate()+n); return toKey(d); }
+  function diffDays(a,b){ return Math.round((fromKey(b)-fromKey(a))/86400000); }
+  var keys=Object.keys(periods).sort();
+  var starts=[];
+  for(var i=0;i<keys.length;i++){ if(periods[addDays(keys[i],-1)]===undefined) starts.push(keys[i]); }
+  return { starts:starts, periods:periods, addDays:addDays, diffDays:diffDays };
+}
 
 function pwPickByDate(list, salt){
   var d=new Date(); var n=d.getFullYear()*400 + d.getMonth()*31 + d.getDate() + (salt||0);
   return list[Math.abs(n) % list.length];
 }
 
+/* ---- сигнал 1: цикличен ---- */
 function pwGetActivePhase(){
   var pc=pwPeriodStarts(), starts=pc.starts, tdy=pwToday();
   if(starts.length>=2){
@@ -1914,10 +2304,10 @@ function pwGetActivePhase(){
       if(dayIn>=1 && dayIn<=avgC+10){
         var pLen=1, cur=lastStart;
         while(pc.periods[pc.addDays(cur,pLen)]!==undefined) pLen++;
-        if(dayIn<=pLen) return {source:"cycle", label:"Менструална фаза · ден "+dayIn, purpose:"rest"};
-        if(dayIn<=Math.round(avgC*0.45)) return {source:"cycle", label:"Фоликуларна фаза · ден "+dayIn, purpose:"build"};
-        if(dayIn<=Math.round(avgC*0.55)) return {source:"cycle", label:"Овулаторна фаза · ден "+dayIn, purpose:"peak"};
-        return {source:"cycle", label:"Лутеална фаза · ден "+dayIn, purpose:"ground"};
+        if(dayIn<=pLen) return {source:"cycle", label:"Менструална фаза · ден "+dayIn, purpose:"rest", dayIn:dayIn, avgC:avgC, lastStart:lastStart};
+        if(dayIn<=Math.round(avgC*0.45)) return {source:"cycle", label:"Фоликуларна фаза · ден "+dayIn, purpose:"build", dayIn:dayIn, avgC:avgC, lastStart:lastStart};
+        if(dayIn<=Math.round(avgC*0.55)) return {source:"cycle", label:"Овулаторна фаза · ден "+dayIn, purpose:"peak", dayIn:dayIn, avgC:avgC, lastStart:lastStart};
+        return {source:"cycle", label:"Лутеална фаза · ден "+dayIn, purpose:"ground", dayIn:dayIn, avgC:avgC, lastStart:lastStart};
       }
     }
   }
@@ -1926,6 +2316,53 @@ function pwGetActivePhase(){
   if(illum<0.15) return {source:"moon", label:"Новолуние", purpose:"rest"};
   if(illum>0.85) return {source:"moon", label:"Пълнолуние", purpose:"peak"};
   return waxing ? {source:"moon", label:"Растяща луна", purpose:"build"} : {source:"moon", label:"Намаляваща луна", purpose:"ground"};
+}
+
+/* ---- сигнал 2: лунен ---- */
+function pwGetMoonInfo(){
+  var tdy=pwToday();
+  var d=(window.LUNAR && window.LUNAR.days && window.LUNAR.days[tdy]) ? window.LUNAR.days[tdy] : null;
+  if(!d) return { illum:0.5, waxing:true, lunar_day:null, rise:null, set:null, phaseObj:null };
+  return {
+    illum:(typeof d.illum==="number"?d.illum:0.5), waxing:!!d.waxing,
+    lunar_day:(typeof d.lunar_day==="number"?d.lunar_day:null),
+    rise:d.rise||null, set:d.set||null, phaseObj:d.phase||null
+  };
+}
+function pwGetMoonSignal(mi){
+  if(mi.phaseObj && mi.phaseObj.type){
+    if(mi.phaseObj.type==="NM") return "new";
+    if(mi.phaseObj.type==="FM") return "full";
+    if(mi.phaseObj.type==="FQ") return "waxing";
+    if(mi.phaseObj.type==="LQ") return "waning";
+  }
+  if(mi.illum<=0.12) return "new";
+  if(mi.illum>=0.88) return "full";
+  return mi.waxing ? "waxing" : "waning";
+}
+function pwMoonPhaseName(mi){
+  if(mi.phaseObj && mi.phaseObj.name) return mi.phaseObj.name;
+  if(mi.illum<=0.12) return "Новолуние";
+  if(mi.illum>=0.88) return "Пълнолуние";
+  if(mi.waxing) return mi.illum<0.45 ? "Растящ сърп" : (mi.illum<=0.60 ? "Първа четвърт" : "Растяща Луна");
+  return mi.illum>0.60 ? "Намаляваща Луна" : (mi.illum>=0.40 ? "Последна четвърт" : "Намаляващ сърп");
+}
+function pwNextNewMoon(fromS){
+  if(window.LUNAR && window.LUNAR.phases){
+    for(var i=0;i<window.LUNAR.phases.length;i++){
+      var ph=window.LUNAR.phases[i];
+      if(ph.type==="NM" && ph.date>=fromS) return ph;
+    }
+  }
+  return null;
+}
+
+/* ---- сигнал 3: личен (от днешните чипове) ---- */
+function pwGetPersonalSignal(){
+  var syms=pwSymptomsToday(), have={};
+  for(var i=0;i<syms.length;i++){ var s=SYMPTOM_SIGNAL[syms[i]]; if(s) have[s]=true; }
+  for(var j=0;j<SIGNAL_PRIORITY.length;j++){ if(have[SIGNAL_PRIORITY[j]]) return SIGNAL_PRIORITY[j]; }
+  return "neutral";
 }
 
 function pwGetRecentBias(){
@@ -1938,13 +2375,381 @@ function pwGetRecentBias(){
   }
   var top=null, topCount=0;
   Object.keys(recent).forEach(function(s){ if(recent[s]>topCount){ topCount=recent[s]; top=s; } });
-  if(topCount>=2 && (top==="Тревожност"||top==="Крампи"||top==="Умора")) return top;
+  if(topCount>=2 && BIAS_SYMPTOMS.indexOf(top)>=0) return top;
   return null;
 }
 
+/* ================================================================
+   3. СИНТЕЗ — трите сигнала → един дневен наратив.
+   Точност на избора: цикъл (тежест 4) > луна (2) > лично (1);
+   най-високият сбор печели, при равенство — стабилен избор по дата.
+   Последна защита: генеричен шаблон по purpose на активната фаза.
+   ================================================================ */
+function synthesizeDay(){
+  var phase=pwGetActivePhase();
+  var mi=pwGetMoonInfo();
+  var c=(phase.source==="cycle") ? (PURPOSE_TO_CYCLE[phase.purpose]||"unknown") : "unknown";
+  var m=pwGetMoonSignal(mi);
+  var p=pwGetPersonalSignal();
+
+  var best=[], bestScore=-1;
+  for(var i=0;i<SYNTH_TEMPLATES.length;i++){
+    var t=SYNTH_TEMPLATES[i];
+    if(t.c!=="any" && t.c!==c) continue;
+    if(t.m!=="any" && t.m!==m) continue;
+    if(t.p!=="any" && t.p!==p) continue;
+    var s=(t.c!=="any"?4:0)+(t.m!=="any"?2:0)+(t.p!=="any"?1:0);
+    if(s>bestScore){ bestScore=s; best=[t]; }
+    else if(s===bestScore){ best.push(t); }
+  }
+  var tpl = best.length ? pwPickByDate(best,3) : {
+    c:c,m:m,p:p, t:PURPOSE_LABEL[phase.purpose]||"Днес",
+    n:"Днес котвата ти е "+(phase.label||"Луната").toLowerCase()+". Слушай тялото си и отбелязвай как се чувстваш — така съветите стават все по-твои.",
+    e:5, sc:phase.purpose==="rest"
+  };
+  lastSynth={ tpl:tpl, cycle:c, moon:m, personal:p, phase:phase, moonInfo:mi };
+  return lastSynth;
+}
+
+/* ================================================================
+   4. РЕНДЕР НА „ДНЕС“ — hero, лунна карта, циклична карта, floating dot
+   ================================================================ */
+function renderDailyNarrative(){
+  var s=synthesizeDay(), tpl=s.tpl, mi=s.moonInfo;
+  var el;
+
+  var now=new Date();
+  el=document.getElementById('pwHeroDate');
+  if(el) el.textContent=now.getDate()+" "+BG_MONTHS_GEN[now.getMonth()]+", "+BG_WEEKDAYS[now.getDay()];
+  el=document.getElementById('pwHeroTitle'); if(el) el.textContent=tpl.t;
+  el=document.getElementById('pwHeroNarrative'); if(el) el.textContent=tpl.n;
+
+  /* energy bar 1-10 с градиент по ниво */
+  var fill=document.getElementById('pwEnergyFill');
+  if(fill){
+    fill.style.width=(tpl.e*10)+"%";
+    fill.className="pw-energy-fill "+(tpl.e<=3?"low":(tpl.e<=7?"mid":"high"));
+  }
+  el=document.getElementById('pwEnergyVal'); if(el) el.textContent=tpl.e+"/10";
+
+  /* badges: фаза на цикъла + лунна фаза + streak */
+  var badges=document.getElementById('pwHeroBadges');
+  if(badges){
+    var html='<span class="pw-badge cycle">'+(s.phase.source==="cycle"?CYCLE_BADGE[s.cycle]:CYCLE_BADGE.unknown)+'</span>';
+    html+='<span class="pw-badge moon">☾ '+pwMoonPhaseName(mi)+'</span>';
+    var sb=pwStreakBadge(pwComputeStreak());
+    if(sb) html+='<span class="pw-badge streak">'+sb+'</span>';
+    badges.innerHTML=html;
+  }
+
+  /* CSS луна: сянката се измества според осветеността и посоката */
+  var shadow=document.getElementById('pwMoonShadow');
+  if(shadow && shadow.style){
+    var off=Math.round(mi.illum*46);
+    shadow.style.transform="translateX("+(mi.waxing?-off:off)+"px)";
+  }
+
+  /* панел „грижа към себе си“ */
+  el=document.getElementById('pwSelfCare'); if(el) el.style.display = tpl.sc ? "flex" : "none";
+
+  /* лунна карта */
+  el=document.getElementById('pwMoonPhaseName'); if(el) el.textContent=pwMoonPhaseName(mi);
+  var rows=document.getElementById('pwMoonRows');
+  if(rows){
+    var mh='<div><span>Осветеност</span><b>'+Math.round(mi.illum*100)+'%</b></div>';
+    if(mi.lunar_day!==null) mh+='<div><span>Лунен ден</span><b>'+mi.lunar_day+'</b></div>';
+    if(mi.rise||mi.set) mh+='<div><span>Изгрев · залез</span><b>'+(mi.rise||"—")+' · '+(mi.set||"—")+'</b></div>';
+    rows.innerHTML=mh;
+  }
+
+  /* циклична карта */
+  var cbig=document.getElementById('pwCycleBig'), crows=document.getElementById('pwCycleRows');
+  if(cbig && crows){
+    if(s.phase.source==="cycle"){
+      cbig.textContent="Ден "+s.phase.dayIn;
+      var ch='<div><span>Фаза</span><b>'+CYCLE_BADGE[s.cycle]+'</b></div>';
+      if(s.phase.avgC && s.phase.lastStart){
+        var pc=pwPeriodStarts();
+        var toNext=pc.diffDays(pwToday(), pc.addDays(s.phase.lastStart, s.phase.avgC));
+        ch+='<div><span>Следваща менстр.</span><b>'+(toNext>0?("след ~"+toNext+" дни"):"наближава")+'</b></div>';
+      }
+      crows.innerHTML=ch;
+    } else {
+      var pc2=pwPeriodStarts();
+      cbig.textContent="Лунна котва";
+      var ch2="";
+      if(pc2.starts.length){
+        var since=pc2.diffDays(pc2.starts[pc2.starts.length-1], pwToday());
+        ch2+='<div><span>Последна менстр.</span><b>преди '+since+' дни</b></div>';
+        ch2+='<div class="pwm-hint">Логни още един цикъл, за да виждаш фазата си тук.</div>';
+      } else {
+        ch2+='<div class="pwm-hint">Отбележи първия ден на менструацията в „Моят цикъл“ — тогава тук ще виждаш реалната си фаза.</div>';
+        var nm=pwNextNewMoon(pwToday());
+        if(nm) ch2+='<div><span>Следв. новолуние</span><b>'+pwFmtShort(nm.date)+'</b></div>';
+      }
+      crows.innerHTML=ch2;
+    }
+  }
+
+  updateFab();
+}
+
+function pwFmtShort(s){ var p=s.split("-"); return (+p[2])+" "+BG_MONTHS_GEN[+p[1]-1]; }
+
+/* плаваща точка на базовата страница */
+function updateFab(){
+  var fab=document.getElementById('pwFab'), txt=document.getElementById('pwFabText');
+  if(!fab) return;
+  if(isUnlocked() && onboardingDone() && lastSynth){
+    if(txt) txt.textContent="Днес: "+lastSynth.tpl.t+" — Влез";
+    fab.style.display="flex";
+  } else {
+    fab.style.display="none";
+  }
+}
+
+/* ================================================================
+   5. МОДАЛ, CHECKOUT, ТАБОВЕ
+   ================================================================ */
+function pwOpen(){
+  var m=document.getElementById('pwModal'); if(!m) return;
+  m.classList.add('open');
+  refreshPwState();
+}
+function pwClose(){
+  var m=document.getElementById('pwModal'); if(m) m.classList.remove('open');
+}
+function refreshPwState(){
+  var locked=document.getElementById('pwLocked');
+  var processing=document.getElementById('pwProcessing');
+  var success=document.getElementById('pwSuccess');
+  var unlockedView=document.getElementById('pwUnlocked');
+  var onboarding=document.getElementById('pwOnboarding');
+  var cardLock=document.getElementById('pwCardLock');
+  var cardBtn=document.getElementById('pwCardBtn');
+  var modal=document.getElementById('pwModal');
+  if(isUnlocked()){
+    if(locked) locked.style.display='none';
+    if(processing) processing.style.display='none';
+    if(success) success.style.display='none';
+    if(cardLock) cardLock.textContent='✓';
+    if(cardBtn) cardBtn.textContent='Отвори →';
+    if(!onboardingDone() && onboarding){
+      unlockedView.style.display='none';
+      onboarding.style.display='block';
+      initOnboarding();
+    } else {
+      if(onboarding) onboarding.style.display='none';
+      unlockedView.style.display='block';
+      initRitual(); initCycle();
+      /* streak расте само при реално влизане в модула, не при зареждане на страницата */
+      if(modal && modal.classList.contains('open')) pwRecordVisit();
+      renderDailyNarrative();
+      var pane=document.getElementById('pwPaneRitual');
+      if(pane){ pane.classList.remove('pw-anim'); void pane.offsetWidth; pane.classList.add('pw-anim'); }
+    }
+  } else {
+    if(locked) locked.style.display='block';
+    if(processing) processing.style.display='none';
+    if(success) success.style.display='none';
+    if(unlockedView) unlockedView.style.display='none';
+    if(onboarding) onboarding.style.display='none';
+    if(cardLock) cardLock.textContent='🔒';
+    if(cardBtn) cardBtn.textContent='Разгледай →';
+  }
+  updateFab();
+}
+
+function selectPlan(p){
+  selectedPlan=p;
+  var mb=document.getElementById('pwPlanMonthly'), yb=document.getElementById('pwPlanYearly');
+  if(mb) mb.setAttribute('aria-pressed', p==="monthly");
+  if(yb) yb.setAttribute('aria-pressed', p==="yearly");
+  var bp=document.getElementById('pwBuyPrice'); if(bp) bp.textContent=PLAN_LABEL[p];
+}
+
+function startCheckout(){
+  document.getElementById('pwLocked').style.display='none';
+  document.getElementById('pwProcessing').style.display='block';
+  setTimeout(function(){
+    setUnlocked(selectedPlan);
+    document.getElementById('pwProcessing').style.display='none';
+    document.getElementById('pwSuccess').style.display='block';
+  }, 1400);
+}
+function enterModule(){
+  document.getElementById('pwSuccess').style.display='none';
+  refreshPwState();
+}
+
+function switchTab(tab){
+  document.getElementById('pwTabRitual').setAttribute('aria-pressed', tab==='ritual');
+  document.getElementById('pwTabCycle').setAttribute('aria-pressed', tab==='cycle');
+  document.getElementById('pwTabInsights').setAttribute('aria-pressed', tab==='insights');
+  document.getElementById('pwPaneRitual').style.display = tab==='ritual' ? 'block':'none';
+  document.getElementById('pwPaneCycle').style.display = tab==='cycle' ? 'block':'none';
+  document.getElementById('pwPaneInsights').style.display = tab==='insights' ? 'block':'none';
+  if(tab==='insights') renderInsights();
+  var pane=document.getElementById(tab==='ritual'?'pwPaneRitual':(tab==='cycle'?'pwPaneCycle':'pwPaneInsights'));
+  if(pane){ pane.classList.remove('pw-anim'); void pane.offsetWidth; pane.classList.add('pw-anim'); }
+}
+
+/* ================================================================
+   6. ОНБОРДИНГ — 3 стъпки след отключване, веднъж (localStorage)
+   ================================================================ */
+var obInited=false, obSelectedDate=null;
+
+function obShowStep(n){
+  for(var i=1;i<=3;i++){
+    var st=document.getElementById('pwObStep'+i);
+    if(st) st.style.display = (i===n) ? 'block' : 'none';
+    var dot=document.getElementById('pwObDot'+i);
+    if(dot){ if(i===n) dot.classList.add('on'); else dot.classList.remove('on'); }
+  }
+}
+
+function obCollectProfile(){
+  var profile={};
+  var age=document.getElementById('pwObAge');
+  if(age && age.value){
+    var a=parseInt(age.value,10);
+    if(!isNaN(a) && a>=18 && a<=55) profile.age=a;
+  }
+  var contra=document.getElementById('pwObContra');
+  if(contra){
+    var cSel=contra.querySelector('[aria-pressed="true"]');
+    if(cSel) profile.contraception=cSel.getAttribute('data-v');
+  }
+  var cond=document.getElementById('pwObCond');
+  if(cond){
+    var list=[], pressed=cond.querySelectorAll('[aria-pressed="true"]');
+    for(var i=0;i<pressed.length;i++) list.push(pressed[i].getAttribute('data-v'));
+    if(list.length) profile.conditions=list;
+  }
+  try{ localStorage.setItem(LSKEY_OB_PROFILE, JSON.stringify(profile)); }catch(e){}
+  return profile;
+}
+
+function obRenderCal(){
+  var wrap=document.getElementById('pwObCal'); if(!wrap) return;
+  var now=new Date();
+  var months=[
+    {y:(now.getMonth()===0?now.getFullYear()-1:now.getFullYear()), m:(now.getMonth()===0?11:now.getMonth()-1)},
+    {y:now.getFullYear(), m:now.getMonth()}
+  ];
+  function pad(n){ return n<10?"0"+n:""+n; }
+  var tdy=pwToday(), html="";
+  for(var mi=0;mi<months.length;mi++){
+    var y=months[mi].y, m=months[mi].m;
+    html+='<div class="pwob-cal-month">';
+    html+='<div class="pwob-cal-title">'+BG_MONTHS[m]+' '+y+'</div>';
+    html+='<div class="pwc-dow"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>';
+    html+='<div class="pwob-cal-grid">';
+    var first=new Date(y,m,1);
+    var startDow=(first.getDay()+6)%7;
+    var daysIn=new Date(y,m+1,0).getDate();
+    for(var i=0;i<startDow;i++) html+='<span class="pwob-day empty"></span>';
+    for(var d=1;d<=daysIn;d++){
+      var k=y+"-"+pad(m+1)+"-"+pad(d);
+      var dis=(k>tdy)?' disabled':'';
+      var sel=(k===obSelectedDate)?' sel':'';
+      html+='<button type="button" class="pwob-day'+sel+'" data-k="'+k+'"'+dis+'>'+d+'</button>';
+    }
+    html+='</div></div>';
+  }
+  wrap.innerHTML=html;
+}
+
+function obBuildSummary(profile){
+  var box=document.getElementById('pwObSummary'); if(!box) return;
+  var CONTRA_LABEL={ none:"без хормонална контрацепция", pill:"хапче", ring:"пръстен", iud:"спирала", other:"друга", na:"" };
+  var parts=[];
+  if(profile.age) parts.push("на "+profile.age);
+  if(profile.contraception && CONTRA_LABEL[profile.contraception]) parts.push(CONTRA_LABEL[profile.contraception]);
+  var html="";
+  html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">Котвата е настроена'+(parts.length?(" — "+parts.join(", ")):"")+'.</span></div>';
+  if(obSelectedDate){
+    html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">Първи ден на последната менструация: <b>'+pwFmtShort(obSelectedDate)+'</b>. Още от днес виждаш реалната си фаза — а колкото повече дни отбелязваш, толкова по-точна става картината.</span></div>';
+  } else {
+    html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">Докато опознаем цикъла ти, Луната е твоята котва — постоянен ритъм от 29,5 дни. Отбележи първата си менструация в „Моят цикъл“, когато дойде.</span></div>';
+  }
+  if(profile.conditions && profile.conditions.length && profile.conditions.indexOf("none")<0 && profile.conditions.indexOf("na")<0){
+    html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">Отбелязаните състояния остават само на това устройство. Съветите тук са образователни — твоят лекар остава първият източник за тях.</span></div>';
+  }
+  if(profile.contraception==="pill"||profile.contraception==="ring"||profile.contraception==="iud"){
+    html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">При хормонална контрацепция естествените фази може да не се проявяват по същия начин — ще го имаме предвид в тона на съветите.</span></div>';
+  }
+  html+='<div class="pwob-sum-row"><span class="b">✦</span><span class="tx">Всяка сутрин те чака личен прочит на деня — от цикъла ти, Луната и това как се чувстваш.</span></div>';
+  box.innerHTML=html;
+}
+
+function initOnboarding(){
+  if(obInited) return; obInited=true;
+
+  /* стъпка 1: чипс-групи */
+  var contra=document.getElementById('pwObContra');
+  if(contra) contra.addEventListener('click', function(e){
+    var b=e.target.closest('.pwchip'); if(!b) return;
+    var all=contra.querySelectorAll('.pwchip');
+    for(var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', all[i]===b ? "true":"false");
+  });
+  var cond=document.getElementById('pwObCond');
+  if(cond) cond.addEventListener('click', function(e){
+    var b=e.target.closest('.pwchip'); if(!b) return;
+    var v=b.getAttribute('data-v');
+    var on=b.getAttribute('aria-pressed')==="true";
+    if(v==="none"||v==="na"){
+      /* „Без“ и „Не казвам“ изключват останалите */
+      var all=cond.querySelectorAll('.pwchip');
+      for(var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed',"false");
+      b.setAttribute('aria-pressed', !on);
+    } else {
+      var exNone=cond.querySelector('[data-v="none"]'), exNa=cond.querySelector('[data-v="na"]');
+      if(exNone) exNone.setAttribute('aria-pressed',"false");
+      if(exNa) exNa.setAttribute('aria-pressed',"false");
+      b.setAttribute('aria-pressed', !on);
+    }
+  });
+
+  function toStep2(){ obShowStep(2); obRenderCal(); }
+  function toStep3(){ obBuildSummary(obCollectProfile()); obShowStep(3); }
+
+  var n1=document.getElementById('pwObNext1'); if(n1) n1.addEventListener('click', function(){ obCollectProfile(); toStep2(); });
+  var s1=document.getElementById('pwObSkip1'); if(s1) s1.addEventListener('click', toStep2);
+
+  /* стъпка 2: мини календар */
+  var cal=document.getElementById('pwObCal');
+  if(cal) cal.addEventListener('click', function(e){
+    var b=e.target.closest('.pwob-day'); if(!b || b.disabled || b.classList.contains('empty')) return;
+    obSelectedDate=b.getAttribute('data-k');
+    var all=cal.querySelectorAll('.pwob-day');
+    for(var i=0;i<all.length;i++){ if(all[i].classList) all[i].classList.remove('sel'); }
+    b.classList.add('sel');
+    var n2b=document.getElementById('pwObNext2'); if(n2b) n2b.disabled=false;
+  });
+  var n2=document.getElementById('pwObNext2');
+  if(n2) n2.addEventListener('click', function(){
+    if(obSelectedDate){
+      var periods=pwLoadPeriodsRaw();
+      if(periods[obSelectedDate]===undefined){ periods[obSelectedDate]="medium"; pwSavePeriodsRaw(periods); }
+    }
+    toStep3();
+  });
+  var s2=document.getElementById('pwObSkip2'); if(s2) s2.addEventListener('click', function(){ obSelectedDate=null; toStep3(); });
+
+  /* стъпка 3: вход */
+  var enter=document.getElementById('pwObEnter');
+  if(enter) enter.addEventListener('click', function(){ setOnboardingDone(); refreshPwState(); });
+
+  obShowStep(1);
+}
+
+/* ================================================================
+   7. РИТУАЛ — дневна котва (реален Web Audio, бинаурален/изохронен)
+   ================================================================ */
 var ritualInited=false;
 function initRitual(){
-  if(ritualInited) return; ritualInited=true;
+  if(ritualInited){ return; } ritualInited=true;
 
   var tk=pwToday();
   var dayInfo=(window.LUNAR && window.LUNAR.days && window.LUNAR.days[tk]) ? window.LUNAR.days[tk] : null;
@@ -1967,9 +2772,6 @@ function initRitual(){
   var ritual=pwPickByDate(RITUAL_LIBRARY[purpose], 0);
   var food=pwPickByDate(FOOD_LIBRARY[purpose], 7);
 
-  var pn=document.getElementById('pwPhaseName'); if(pn) pn.textContent=phase.label+" · "+PURPOSE_LABEL[purpose];
-  var ad=document.getElementById('pwAnchorDay');
-  if(ad) ad.textContent = dayInfo ? ("Лунен ден "+dayInfo.lunar_day+" · "+Math.round(illum*100)+"% осветена") : "—";
   var rn=document.getElementById('pwRitualName'); if(rn) rn.textContent=ritual.name;
   var rd=document.getElementById('pwRitualDesc'); if(rd) rd.textContent=ritual.desc;
   var ft=document.getElementById('pwFoodText'); if(ft) ft.textContent="Добави, не ограничавай — днес например "+food+", ако ти се яде. Без правила, без числа, без вина.";
@@ -2035,29 +2837,33 @@ function initRitual(){
   var openPlayerBtn=document.getElementById('pwOpenPlayer');
   if(openPlayerBtn) openPlayerBtn.addEventListener('click', function(){ document.getElementById('pwPlayer').classList.add('open'); });
 
-  /* симптом-логър (без чат, адаптивни отговори) */
-  var notes={
-    "Тревожност":"Подбрах ти по-дълъг успокояващ ритуал — нервната система е приоритет днес.",
-    "Крампи":"Топлина, бавно дишане и магнезий-богата храна може да отпуснат спазъма.",
-    "Подуване":"Нежно движение и вода помагат повече от ограничения.",
-    "Умора":"Това е сигнал за почивка, не за повече. Дай си тих ден.",
-    "Енергия":"Хубаво. Насочи я към нещо, което те храни — без да се пресилваш.",
-    "Спокойствие":"Задръж това усещане. То е целта на котвата."
-  };
+  /* бърз лог — 10 чипа; всяко отбелязване обновява и дневния синтез */
   var chipsWrap=document.getElementById('pwChips'), loggerNote=document.getElementById('pwLoggerNote');
   var cardNerve=document.getElementById('pwCardNerve');
-  if(chipsWrap) chipsWrap.addEventListener('click', function(e){
-    var chip=e.target.closest('.pwchip'); if(!chip) return;
-    var on=chip.getAttribute('aria-pressed')==="true";
-    chip.setAttribute('aria-pressed', !on);
-    var label=chip.textContent.trim();
-    if(!on) pwLogSymptom(label);
-    if(!on && notes[label]){ loggerNote.textContent=notes[label]; loggerNote.classList.add('show'); }
-    if(!on && (label==="Тревожност"||label==="Крампи") && cardNerve){
-      cardNerve.classList.add('flash'); setTimeout(function(){ cardNerve.classList.remove('flash'); },2200);
+  if(chipsWrap){
+    /* възстанови чиповете, отбелязани по-рано днес */
+    var todays=pwSymptomsToday();
+    var allChips=chipsWrap.querySelectorAll('.pwchip');
+    for(var ci=0;ci<allChips.length;ci++){
+      if(todays.indexOf(allChips[ci].textContent.trim())>=0) allChips[ci].setAttribute('aria-pressed',"true");
     }
-    if(!chipsWrap.querySelector('[aria-pressed="true"]')) loggerNote.classList.remove('show');
-  });
+    chipsWrap.addEventListener('click', function(e){
+      var chip=e.target.closest('.pwchip'); if(!chip) return;
+      var on=chip.getAttribute('aria-pressed')==="true";
+      chip.setAttribute('aria-pressed', !on);
+      var label=chip.textContent.trim();
+      if(!on) pwLogSymptom(label);
+      if(!on && CHIP_NOTES[label]){ loggerNote.textContent=CHIP_NOTES[label]; loggerNote.classList.add('show'); }
+      if(!on && (label==="Тревожност"||label==="Крампи") && cardNerve){
+        cardNerve.classList.add('flash'); setTimeout(function(){ cardNerve.classList.remove('flash'); },2200);
+      }
+      if(!chipsWrap.querySelector('[aria-pressed="true"]')) loggerNote.classList.remove('show');
+      /* видимо възнаграждение: наративът откликва веднага на новия сигнал */
+      renderDailyNarrative();
+      var hero=document.getElementById('pwHero');
+      if(hero){ hero.classList.remove('pw-hero-pulse'); void hero.offsetWidth; hero.classList.add('pw-hero-pulse'); }
+    });
+  }
 
   var careBtn=document.getElementById('pwCareBtn'), careReveal=document.getElementById('pwCareReveal');
   if(careBtn) careBtn.addEventListener('click', function(){
@@ -2067,7 +2873,7 @@ function initRitual(){
 }
 
 /* ================================================================
-   МОЯТ ЦИКЪЛ — календар с реални лунни фази + честни прогнози
+   8. МОЯТ ЦИКЪЛ — календар с реални лунни фази + честни прогнози
    ================================================================ */
 var cycleInited=false;
 function initCycle(){
@@ -2078,12 +2884,12 @@ function initCycle(){
     get:function(k){ try{ var v=localStorage.getItem(k); return v==null?null:v; }catch(e){ return mem[k]!=null?mem[k]:null; } },
     set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
   };
-  var KEY="lunara_cycle_periods";
+  var KEY=LSKEY_PERIODS;
   function loadPeriods(){ try{ return JSON.parse(store.get(KEY)||"{}"); }catch(e){ return {}; } }
   function savePeriods(o){ store.set(KEY, JSON.stringify(o)); }
   var periods=loadPeriods();
 
-  var MONTHS=["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+  var MONTHS=BG_MONTHS;
   function pad(n){ return n<10?"0"+n:""+n; }
   function key(y,m,d){ return y+"-"+pad(m+1)+"-"+pad(d); }
   function fromKey(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
@@ -2100,17 +2906,10 @@ function initCycle(){
     var days=(fromKey(s).getTime()-ref)/86400000, p=(days/syn)%1; if(p<0)p+=1;
     return { illum:(1-Math.cos(2*Math.PI*p))/2, waxing:p<0.5 };
   }
-  function nextNewMoon(fromS){
-    if(window.LUNAR && window.LUNAR.phases){
-      for(var i=0;i<window.LUNAR.phases.length;i++){
-        var ph=window.LUNAR.phases[i];
-        if(ph.type==="NM" && ph.date>=fromS) return ph;
-      }
-    }
-    return null;
-  }
+  function nextNewMoon(fromS){ return pwNextNewMoon(fromS); }
 
   function analyze(){
+    periods=loadPeriods();
     var keys=Object.keys(periods).sort();
     var starts=[];
     for(var i=0;i<keys.length;i++){ if(periods[addDays(keys[i],-1)]===undefined) starts.push(keys[i]); }
@@ -2238,12 +3037,14 @@ function initCycle(){
 
   document.getElementById('pwFlow').addEventListener('click', function(e){
     var b=e.target.closest('.pwc-fbtn'); if(!b) return;
-    if(b.id==='pwFlowClear'){ if(selected){ delete periods[selected]; savePeriods(periods); render(); } return; }
+    if(b.id==='pwFlowClear'){ if(selected){ delete periods[selected]; savePeriods(periods); render(); renderDailyNarrative(); } return; }
     var f=b.getAttribute('data-flow');
     if(selected){
       if(periods[selected]===f) delete periods[selected];
       else periods[selected]=f;
       savePeriods(periods); render();
+      /* дневният синтез зависи от цикличния сигнал — обнови го веднага */
+      renderDailyNarrative();
     }
   });
   document.getElementById('pwPrev').addEventListener('click', function(){ if(view.m>0){ view.m--; selected=null; render(); } });
@@ -2253,23 +3054,9 @@ function initCycle(){
 }
 
 /* ================================================================
-   ПРОЗРЕНИЯ — лични модели, какво помага, тенденция, науката зад това
-   Работи изцяло с вече натрупаните локални логове. Честен праг:
-   не показва модел, докато няма достатъчно данни да го подкрепят.
+   9. ПРОЗРЕНИЯ — лични модели, какво помага, тенденция, наука
+   Честен праг: не показва модел, докато няма достатъчно данни.
    ================================================================ */
-function pwPeriodStarts(){
-  var periods; try{ periods=JSON.parse(localStorage.getItem('lunara_cycle_periods')||'{}'); }catch(e){ periods={}; }
-  function pad(n){ return n<10?"0"+n:""+n; }
-  function fromKey(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
-  function toKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-  function addDays(s,n){ var d=fromKey(s); d.setDate(d.getDate()+n); return toKey(d); }
-  function diffDays(a,b){ return Math.round((fromKey(b)-fromKey(a))/86400000); }
-  var keys=Object.keys(periods).sort();
-  var starts=[];
-  for(var i=0;i<keys.length;i++){ if(periods[addDays(keys[i],-1)]===undefined) starts.push(keys[i]); }
-  return { starts:starts, periods:periods, addDays:addDays, diffDays:diffDays };
-}
-
 function computePatterns(){
   var pc=pwPeriodStarts(), starts=pc.starts;
   var symptomLog=pwSafeGet(LSKEY_SYMPTOM_LOG);
@@ -2409,7 +3196,7 @@ function renderInsights(){
       html+='<div class="pwi-card"><span class="pwi-dot"></span>През последните '+p.total+' пъти, когато си отбелязала <b>'+p.symptom.toLowerCase()+'</b>, това е било най-често <b>'+p.bucket+'</b> ('+p.count+' от '+p.total+').</div>';
     });
   } else {
-    html+='<div class="pwi-empty">Продължавай да отбелязваш как се чувстваш в „Дневен ритуал“ — след няколко записа тук ще видиш дали има модел.</div>';
+    html+='<div class="pwi-empty">Продължавай да отбелязваш как се чувстваш в „Днес“ — след няколко записа тук ще видиш дали има модел.</div>';
   }
   html+='</div>';
 
@@ -2459,9 +3246,27 @@ function renderInsights(){
   });
 }
 
+/* ================================================================
+   10. WIRING — ЕДИНСТВЕНОТО top-level изпълнение, най-отдолу.
+   Всички var данни и функции по-горе вече са дефинирани, когато
+   изпълнението стигне дотук (поправя TypeError от KNOWN_ISSUES.md).
+   ================================================================ */
+function wire(id,evt,fn){ var el=document.getElementById(id); if(el) el.addEventListener(evt,fn); }
+wire('pwCardBtn','click',pwOpen);
+wire('pwModalClose','click',pwClose);
+(function(){ var o=document.getElementById('pwModal'); if(o) o.addEventListener('click', function(e){ if(e.target===o) pwClose(); }); })();
+wire('pwPlanMonthly','click', function(){ selectPlan('monthly'); });
+wire('pwPlanYearly','click', function(){ selectPlan('yearly'); });
+wire('pwBuyBtn','click',startCheckout);
+wire('pwEnterBtn','click',enterModule);
+wire('pwTabRitual','click', function(){ switchTab('ritual'); });
+wire('pwTabCycle','click', function(){ switchTab('cycle'); });
+wire('pwTabInsights','click', function(){ switchTab('insights'); });
+wire('pwFab','click',pwOpen);
+refreshPwState();
+
 })();
 </script>
-
 
 </body>
 </html>
