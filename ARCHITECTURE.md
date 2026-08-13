@@ -28,9 +28,19 @@
 |---|---|---|
 | `lunara_premium_unlocked` | `"1"` или отсъства | фалшивия checkout (`setUnlocked()`) |
 | `lunara_premium_plan` | `"monthly"` \| `"yearly"` | същото |
-| `lunara_cycle_periods` | `{ "YYYY-MM-DD": "light"\|"medium"\|"heavy" }` | таб „Моят цикъл", логване на менструация |
-| `lunara_symptom_log` | `[{date, symptom}]` | чипове в „Дневен ритуал" (`pwLogSymptom()`) |
+| `lunara_cycle_periods` | `{ "YYYY-MM-DD": "light"\|"medium"\|"heavy" }` | таб „Моят цикъл" + стъпка 2 на онбординга |
+| `lunara_symptom_log` | `[{date, symptom}]` | 10-те чипа в „Днес" (`pwLogSymptom()`) |
 | `lunara_ritual_log` | `[{date}]` | старт на аудио ритуал (`pwLogRitual()`) |
+| `lunara_visit_log` | `[{date}]` | влизане в отключения модул (`pwRecordVisit()`) — streak 3/7/30 |
+| `lunara_onboarding_profile` | `{age?, contraception?, conditions?[]}` | онбординг стъпка 1 (всичко по избор) |
+| `lunara_onboarding_done` | `"1"` или отсъства | онбординг стъпка 3 („Влез в Лунна котва") |
+
+## Трисигнален синтез (изглед „Днес“)
+
+- **Сигнали:** цикличен (`pwGetActivePhase()` → menstrual/follicular/ovulatory/luteal/unknown), лунен (`pwGetMoonSignal()` от illum/waxing/точна фаза → new/waxing/full/waning), личен (`pwGetPersonalSignal()` от днешните чипове, приоритет: болка > тревожност > лош сън > … > спокойствие).
+- **`SYNTH_TEMPLATES`** — 51 шаблона `{c,m,p,t,n,e,sc}` на български. Съвпадение по тежест: цикъл 4 т. > луна 2 т. > лично 1 т.; най-високият сбор печели, при равенство `pwPickByDate` дава стабилен избор за деня. Последна защита: генеричен шаблон по purpose.
+- **`renderDailyNarrative()`** пълни hero панела (заглавие, наратив, energy bar 1-10, badges, CSS луна), лунната и цикличната карта, условния панел „грижа към себе си“ (`sc:true`) и плаващата точка (`updateFab()`); извиква се и след всеки логнат чип (наративът откликва веднага).
+- **Ред на изпълнение в `pw.js` (hoisting-безопасен):** секция 1 — всички данни (`var`); секции 2–9 — функции; секция 10 — единственото top-level изпълнение (wiring + `refreshPwState()`), в самия край. Не поставяй изпълним код преди данните — това беше бъгът от KNOWN_ISSUES.md.
 
 ## Функционална карта в pw.js (по реда на поява)
 
